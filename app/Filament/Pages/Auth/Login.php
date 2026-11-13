@@ -4,15 +4,16 @@ namespace App\Filament\Pages;
 
 use Filament\Auth\Pages\Login as BaseLogin;
 use Filament\Forms\Components\TextInput;
+use Illuminate\Validation\ValidationException;
 
 class Login extends BaseLogin
 {
     protected function getEmailFormComponent(): TextInput
     {
-        return TextInput::make('username')
-            ->label('Username')
+        return TextInput::make('no_hp')
+            ->label('Nomor Whatsapp/HP')
             ->required()
-            ->autocomplete()
+            ->autocomplete('tel')
             ->autofocus()
             ->extraInputAttributes(['tabindex' => 1]);
     }
@@ -20,8 +21,15 @@ class Login extends BaseLogin
     protected function getCredentialsFromFormData(array $data): array
     {
         return [
-            'username' => $data['username'],
+            'no_hp' => $data['no_hp'],
             'password' => $data['password'],
         ];
+    }
+
+    protected function throwFailureValidationException(): never
+    {
+        throw ValidationException::withMessages([
+            'data.no_hp' => 'Nomor HP atau password salah.',
+        ]);
     }
 }

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
@@ -17,7 +18,7 @@ class UserSeeder extends Seeder
             'nama' => 'admin',
             'no_hp' => '0123456789',
             'role' => 'admin',
-            'password' => bcrypt('admin'),
+            'password' => Hash::make('admin'),
         ]);
     }
 }

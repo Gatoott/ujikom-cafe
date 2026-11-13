@@ -12,7 +12,7 @@ class Resep extends Model
         return $this->belongsTo(Menu::class);
     }
 
-    public function bahan_baku() {
+    public function bahan() {
         return $this->belongsTo(BahanBaku::class);
     }
 }

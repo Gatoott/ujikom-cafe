@@ -29,8 +29,6 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
-            ->databaseNotifications()
-            // ->login()
             ->colors([
                 'primary' => Color::Amber,
             ])

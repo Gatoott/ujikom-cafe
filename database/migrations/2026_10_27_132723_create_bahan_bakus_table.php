@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama_bahan');
             $table->decimal('harga', 12, 2);
             $table->decimal('stok', 10, 2);
-            $table->string('satuan_dasar');
+            $table->enum('satuan_dasar', ['g', 'ml', 'pcs']);
             $table->decimal('batas_min', 10, 2)->default(0);
             $table->dateTime('tgl_update_harga')->nullable();
             $table->timestamps();
