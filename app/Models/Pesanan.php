@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable(['kode_pesanan', 'no_meja', 'kasir_id', 'pelanggan_id', 'metode_bayar', 'subtotal', 'pajak', 'biaya_service', 'pajak', 'total_akhir', 'status'])]
+class Pesanan extends Model
+{
+    public function details() {
+        return $this->hasMany(DetailPesanan::class);
+    }
+
+    public function kasir() {
+        return $this->hasMany(User::class, 'kasir');
+    }
+    
+    public function pelanggan() {
+        return $this->hasMany(User::class, 'pelanggan');
+    }
+}
