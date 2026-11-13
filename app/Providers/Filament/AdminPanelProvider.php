@@ -26,8 +26,8 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
-            ->id('admin')
-            ->path('admin')
+            ->id('manager')
+            ->path('manager')
             ->login(Login::class)
             ->colors([
                 'primary' => Color::Amber,

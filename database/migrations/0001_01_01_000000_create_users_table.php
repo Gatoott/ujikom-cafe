@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama')->nullable();
             $table->string('no_hp')->unique();
             $table->string('password');
-            $table->enum('role', ['admin', 'kasir', 'barista']);
+            $table->enum('role', ['manager', 'kasir', 'barista']);
             $table->boolean('is_password_sementara')->default(false);
             $table->rememberToken();
             $table->timestamps();
