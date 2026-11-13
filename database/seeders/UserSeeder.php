@@ -19,6 +19,12 @@ class UserSeeder extends Seeder
             'no_hp' => '0123456789',
             'role' => 'manager',
             'password' => Hash::make('manager'),
-        ]);
+        ],);
+        User::create([
+            'nama' => 'kasir',
+            'no_hp' => '1234567890',
+            'role' => 'kasir',
+            'password' => Hash::make('kasir'),
+        ],);
     }
 }
