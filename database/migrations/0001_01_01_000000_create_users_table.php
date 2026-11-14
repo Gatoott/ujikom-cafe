@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('no_hp')->unique()->nullable();
             $table->string('username')->unique()->nullable();
             $table->string('password');
-            $table->enum('role', ['manager', 'kasir', 'barista']);
+            $table->enum('role', ['manager', 'kasir', 'pelanggan']);
             $table->boolean('is_password_sementara')->default(false);
             $table->rememberToken();
             $table->timestamps();

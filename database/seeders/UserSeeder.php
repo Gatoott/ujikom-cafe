@@ -24,5 +24,10 @@ class UserSeeder extends Seeder
             'role' => 'kasir',
             'password' => Hash::make('kasir'),
         ],);
+        User::create([
+            'username' => 'pelanggan',
+            'role' => 'pelanggan',
+            'password' => Hash::make('pelanggan'),
+        ],);
     }
 }
