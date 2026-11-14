@@ -15,4 +15,16 @@ class Menu extends Model
     public function details() {
         return $this->hasMany(DetailPesanan::class);
     }
+
+    public function getHppAttribute()
+    {
+        return $this->reseps->sum(function ($resep) {
+            return $resep->takaran * $resep->bahan->harga;
+        });
+    }
+
+    public function getMarginAttribute()
+    {
+        return $this->harga - $this->hpp;
+    }
 }
