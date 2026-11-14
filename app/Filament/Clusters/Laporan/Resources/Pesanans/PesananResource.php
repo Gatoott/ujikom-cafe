@@ -28,12 +28,14 @@ class PesananResource extends Resource
 
     protected static ?string $cluster = LaporanCluster::class;
 
-    public static function canEdit(Model $record): bool
+    protected static ?string $recordTitleAttribute = 'kode_pesanan';
+
+    public static function canCreate(): bool
     {
         return false;
     }
 
-    public static function canCreate(): bool
+    public static function canEdit(Model $record): bool
     {
         return false;
     }
@@ -42,8 +44,6 @@ class PesananResource extends Resource
     {
         return false;
     }
-
-    protected static ?string $recordTitleAttribute = 'kode_pesanan';
 
     public static function form(Schema $schema): Schema
     {
