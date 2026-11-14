@@ -22,6 +22,8 @@ class StokMasukResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'bahan_id';
 
+    protected static ?string $pluralLabel = 'Stok Masuk';
+
     public static function form(Schema $schema): Schema
     {
         return StokMasukForm::configure($schema);

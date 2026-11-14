@@ -21,7 +21,8 @@ class MarginResource extends Resource
     protected static ?string $model = Menu::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-    protected static ?string $label = 'HPP & Margin';
+
+    protected static ?string $pluralLabel = 'HPP & Margin';
 
     protected static ?string $cluster = LaporanCluster::class;
 

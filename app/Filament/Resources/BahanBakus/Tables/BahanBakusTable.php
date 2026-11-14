@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\BahanBakus\Tables;
 
+use App\Filament\Resources\Bahanmenipis\Schemas\BahanmenipisEditForm;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -45,13 +47,13 @@ class BahanBakusTable
                 //
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make()
+                EditAction::make()
+                    ->schema(fn (Schema $schema) => BahanmenipisEditForm::configure($schema)),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+                // BulkActionGroup::make([
+                //     DeleteBulkAction::make(),
+                // ]),
             ]);
     }
 }

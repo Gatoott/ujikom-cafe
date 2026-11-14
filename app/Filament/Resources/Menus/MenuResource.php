@@ -16,8 +16,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Model;
-use Override;
 
 class MenuResource extends Resource
 {
@@ -26,6 +24,8 @@ class MenuResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'nama_menu';
+
+    protected static ?string $pluralLabel = 'Menu';
 
     public static function form(Schema $schema): Schema
     {
@@ -45,7 +45,7 @@ class MenuResource extends Resource
     public static function getRelations(): array
     {
         return [
-            ResepsRelationManager::class
+            ResepsRelationManager::class,
         ];
     }
 

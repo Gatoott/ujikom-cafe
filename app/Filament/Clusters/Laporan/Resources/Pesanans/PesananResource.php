@@ -11,7 +11,6 @@ use App\Filament\Clusters\Laporan\Resources\Pesanans\RelationManagers\DetailsRel
 use App\Filament\Clusters\Laporan\Resources\Pesanans\Schemas\PesananForm;
 use App\Filament\Clusters\Laporan\Resources\Pesanans\Schemas\PesananInfolist;
 use App\Filament\Clusters\Laporan\Resources\Pesanans\Tables\PesanansTable;
-use App\Models\DetailPesanan;
 use App\Models\Pesanan;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -29,6 +28,8 @@ class PesananResource extends Resource
     protected static ?string $cluster = LaporanCluster::class;
 
     protected static ?string $recordTitleAttribute = 'kode_pesanan';
+
+    protected static ?string $pluralLabel = 'Riwayat Pesanan';
 
     public static function canCreate(): bool
     {
@@ -63,7 +64,7 @@ class PesananResource extends Resource
     public static function getRelations(): array
     {
         return [
-            DetailsRelationManager::class
+            DetailsRelationManager::class,
         ];
     }
 

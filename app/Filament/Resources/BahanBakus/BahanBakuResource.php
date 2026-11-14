@@ -22,6 +22,8 @@ class BahanBakuResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama_bahan';
 
+    protected static ?string $pluralLabel = 'Bahan Baku';
+
     public static function form(Schema $schema): Schema
     {
         return BahanBakuForm::configure($schema);
