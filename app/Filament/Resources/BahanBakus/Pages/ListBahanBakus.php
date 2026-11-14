@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\BahanBakus\Pages;
 
+use App\Filament\Resources\BahanBakus\Action\SinkronHargaAction;
 use App\Filament\Resources\BahanBakus\BahanBakuResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
@@ -14,6 +15,7 @@ class ListBahanBakus extends ListRecords
     {
         return [
             CreateAction::make(),
+            SinkronHargaAction::make()
         ];
     }
 }

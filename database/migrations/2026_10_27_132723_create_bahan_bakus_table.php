@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('bahan_bakus', function (Blueprint $table) {
             $table->id();
+            $table->string('kode_bahan')->unique();
             $table->string('nama_bahan');
             $table->decimal('harga', 12, 2);
             $table->decimal('stok', 10, 2);

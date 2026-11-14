@@ -26,7 +26,7 @@ class MarginResource extends Resource
 
     protected static ?string $cluster = LaporanCluster::class;
 
-    protected static ?string $recordTitleAttribute = 'menu_id';
+    protected static ?string $recordTitleAttribute = 'nama_menu';
 
     public static function canCreate(): bool
     {

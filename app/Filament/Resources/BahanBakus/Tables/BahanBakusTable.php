@@ -20,7 +20,7 @@ class BahanBakusTable
                 TextColumn::make('nama_bahan')
                     ->searchable(),
                 TextColumn::make('harga')
-                    ->money('IDR', locale: 'id')
+                    ->money('IDR', locale: 'id', decimalPlaces: 2)
                     ->sortable(),
                 TextColumn::make('stok')
                     ->numeric()
