@@ -13,10 +13,10 @@ class Pesanan extends Model
     }
 
     public function kasir() {
-        return $this->hasMany(User::class, 'kasir');
+        return $this->belongsTo(User::class, 'kasir');
     }
     
     public function pelanggan() {
-        return $this->hasMany(User::class, 'pelanggan');
+        return $this->belongsTo(User::class, 'pelanggan');
     }
 }

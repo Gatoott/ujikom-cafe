@@ -13,6 +13,6 @@ class DetailPesanan extends Model
     }
 
     public function menu() {
-        return $this->belongsTo(Pesanan::class);
+        return $this->belongsTo(Menu::class);
     }
 }

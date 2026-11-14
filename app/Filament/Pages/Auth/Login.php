@@ -10,10 +10,9 @@ class Login extends BaseLogin
 {
     protected function getEmailFormComponent(): TextInput
     {
-        return TextInput::make('no_hp')
-            ->label('Nomor Whatsapp/HP')
+        return TextInput::make('username')
+            ->label('Username')
             ->required()
-            ->autocomplete('tel')
             ->autofocus()
             ->extraInputAttributes(['tabindex' => 1]);
     }
@@ -21,7 +20,7 @@ class Login extends BaseLogin
     protected function getCredentialsFromFormData(array $data): array
     {
         return [
-            'no_hp' => $data['no_hp'],
+            'username' => $data['username'],
             'password' => $data['password'],
         ];
     }
@@ -29,7 +28,7 @@ class Login extends BaseLogin
     protected function throwFailureValidationException(): never
     {
         throw ValidationException::withMessages([
-            'data.no_hp' => 'Nomor HP atau password salah.',
+            'data.username' => 'Username atau password salah.',
         ]);
     }
 }
