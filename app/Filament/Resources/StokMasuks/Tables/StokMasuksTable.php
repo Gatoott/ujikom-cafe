@@ -19,6 +19,9 @@ class StokMasuksTable
                 TextColumn::make('jumlah')
                     ->numeric()
                     ->sortable(),
+                TextColumn::make('bahan.satuan_dasar')
+                    ->label('Satuan Dasar')
+                    ->sortable(),
                 TextColumn::make('catatan')
                     ->searchable(),
                 TextColumn::make('tanggal_masuk')

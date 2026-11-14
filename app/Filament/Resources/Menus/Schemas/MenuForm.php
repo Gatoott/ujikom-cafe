@@ -49,12 +49,9 @@ class MenuForm
                             ->relationship('bahan', 'nama_bahan')
                             ->required(),
                         TextInput::make('takaran')
-                            ->live()
                             ->required()
                             ->label('Takaran')
-                            ->suffix(fn (Get $get) =>
-                                BahanBaku::find($get('bahan_id'))?->satuan_dasar
-                            ),
+                            ->suffix(fn (Get $get) => BahanBaku::find($get('bahan_id'))?->satuan_dasar ),
                     ]),
             ]);
     }
