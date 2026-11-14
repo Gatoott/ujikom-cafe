@@ -13,10 +13,10 @@ class Pesanan extends Model
     }
 
     public function kasir() {
-        return $this->belongsTo(User::class, 'kasir');
+        return $this->belongsTo(User::class, 'kasir_id');
     }
     
     public function pelanggan() {
-        return $this->belongsTo(User::class, 'pelanggan');
+        return $this->belongsTo(User::class, 'pelanggan_id');
     }
 }

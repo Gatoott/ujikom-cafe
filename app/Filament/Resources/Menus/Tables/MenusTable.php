@@ -25,13 +25,17 @@ class MenusTable
                     ->searchable()
                     ->placeholder("-"),
                 TextColumn::make('harga')
-                    ->money('IDR')
+                    ->money('IDR', locale: 'id')
                     ->sortable(),
                 IconColumn::make('is_aktif')
                     ->label('Menu Aktif')
                     ->boolean(),
                 TextColumn::make('status')
-                    ->badge(),
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'tersedia' => 'success',
+                        'habis' => 'danger',
+                    }),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
