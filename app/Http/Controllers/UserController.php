@@ -32,4 +32,19 @@ class UserController
         ], 200);
     }
 
+
+    public function login_kasir(Request $request) {
+        $credentials = $request->validate([
+            'username' => 'required',
+            'password' => 'required',
+        ]);
+
+        if(!Auth::attempt($credentials)) {
+            return back()->with('error', 'Username atau password salah!');
+        }
+
+        $request->session()->regenerate();
+        
+        return redirect('/kasir')->with('success', 'berhasil login');
+    }
 }

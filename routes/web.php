@@ -1,18 +1,19 @@
 <?php
 
+use App\Http\Controllers\KasirController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PesananController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('login');
 });
 
+Route::post('/login', [UserController::class, 'login_kasir'])->name('kasir.login');
 
-Route::get('/orders', [OrderController::class, 'index'])
-    ->name('orders.index');
-
-Route::post('/orders', [OrderController::class, 'store'])
-    ->name('orders.store');
-
-Route::post('/orders/{order}/payment', [OrderController::class, 'payment'])
-    ->name('orders.payment');
+Route::middleware('auth')->group(function () {
+    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
+    Route::get('/pesanan', [KasirController::class, 'pesanan'])->name('kasir.pesanan');
+    Route::post('/kasir/pesanan', [PesananController::class, 'store']);
+});

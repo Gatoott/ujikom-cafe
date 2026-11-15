@@ -24,8 +24,8 @@ class CreateStokMasuk extends CreateRecord
 
             $bahan->increment('stok', $data['jumlah']);
             
-            app(UpdateStatusTersedia::class)->update();
-            
+            app(UpdateStatusTersedia::class)->update_status_tersedia();
+
             return $stokMasuk;
         });
     }

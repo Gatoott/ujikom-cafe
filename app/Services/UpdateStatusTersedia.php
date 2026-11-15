@@ -10,7 +10,7 @@ class UpdateStatusTersedia
     /**
      * Create a new class instance.
      */
-    public function update()
+    public function update_status_tersedia()
     {
         $bahans = BahanBaku::all()->keyBy('id');
         $menus = Menu::with('reseps')->get();

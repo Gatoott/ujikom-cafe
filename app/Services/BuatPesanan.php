@@ -94,8 +94,12 @@ class BuatPesanan
             $biaya_service = round($subtotal * 0.05, 2);
             $pajak = round(($subtotal + $biaya_service) * 0.10, 2);
 
+            do {
+                $kode_pesanan = 'KS-' . Str::upper(Str::random(4));
+            } while (Pesanan::where('kode_pesanan', $kode_pesanan)->exists());
+
             $pesanan = Pesanan::create([
-                'kode_pesanan' => 'KS-' . Str::upper(Str::random(4)),
+                'kode_pesanan' => $kode_pesanan,
                 'no_meja' => $no_meja,
                 'kasir_id' => $kasir_id,
                 'pelanggan_id' => $pelanggan_id,
@@ -113,7 +117,7 @@ class BuatPesanan
                 $bahans->get($id)->decrement('stok', $dibutuhkan);
             }
 
-            app(UpdateStatusTersedia::class)->update();
+            app(UpdateStatusTersedia::class)->update_status_tersedia();
 
             return $pesanan;
         });
