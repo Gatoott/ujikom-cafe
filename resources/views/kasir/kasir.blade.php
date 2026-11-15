@@ -214,15 +214,6 @@
             })
         }
 
-        function tampilNotif(pesan, sukses) {
-            Swal.fire({
-                title: sukses ? 'Berhasil!' : 'Gagal!',
-                text: pesan,
-                icon: sukses ? 'success' : 'error',
-                confirmButtonText: 'Oke',
-                confirmButtonColor: '#eab308'
-            })
-        }
         async function kirimPesanan(event) {
             event.preventDefault()
 

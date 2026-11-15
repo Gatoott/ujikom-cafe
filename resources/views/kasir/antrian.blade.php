@@ -19,7 +19,7 @@
             <input id="cari" type="text" placeholder="Cari pesanan..." oninput="filterPesanan()"
                 class="flex-1 border border-neutral-300 bg-white px-4 py-2 rounded-xl">
 
-            @foreach (['baru' => 'Baru', 'proses' => 'Proses', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $nilai => $label)
+            @foreach (['baru' => 'Baru', 'proses' => 'Proses', 'selesai' => 'Selesai', 'batal' => 'Dibatalkan'] as $nilai => $label)
                 <button data-status="{{ $nilai }}" onclick="pilihStatus('{{ $nilai }}')"
                     class="btn-status px-5 py-2 rounded-xl font-semibold bg-white cursor-pointer">
                     {{ $label }}
