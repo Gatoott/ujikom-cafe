@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('pesanans', function (Blueprint $table) {
             $table->id();
             $table->string('kode_pesanan')->unique();
-            $table->integer('no_meja')->unique();
-            $table->foreignId('kasir_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('pelanggan_id')->constrained('users')->cascadeOnDelete();
+            $table->integer('no_meja');
+            $table->foreignId('kasir_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('pelanggan_id')->nullable()->constrained('users')->nullOnDelete();
             $table->enum('metode_bayar', ['qris', 'tunai']);
             $table->decimal('subtotal', 12, 2);
             $table->decimal('biaya_service', 12, 2);

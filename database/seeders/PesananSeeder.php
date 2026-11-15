@@ -15,8 +15,7 @@ class PesananSeeder extends Seeder
     {
         Pesanan::create([
             'kode_pesanan' => 'KS-GI3A',
-            'no_meja' => 1,
-            'kasir_id' => 2, 
+            'no_meja' => 1, 
             'pelanggan_id' => 3,
             'metode_bayar' => 'qris',
             'subtotal' => 44000,
@@ -30,7 +29,6 @@ class PesananSeeder extends Seeder
             'kode_pesanan' => 'KS-SAKJ',
             'no_meja' => 5,
             'kasir_id' => 2,
-            'pelanggan_id' => 3,
             'metode_bayar' => 'tunai',
             'subtotal' => 25000,
             'biaya_service' => 1250,
