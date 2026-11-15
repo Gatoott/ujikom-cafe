@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class UserController
+{
+    public function login_pelanggan(Request $request) {
+        $credentials = $request->validate([
+            'no_hp' => 'required',
+            'password' => 'required',
+        ]);
+
+        if(!Auth::attempt($credentials)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Nomer HP atau password salah'
+            ], 401);
+        }
+
+        $user = Auth::user();
+
+        $token = $user->createToken('auth-sanctum')->plainTextToken;
+        
+        return response()->json([
+            'status' => 'succes',
+            'message' => 'Berhasil login',
+            'data' => $user,
+            'token' => $token
+        ], 200);
+    }
+
+}
