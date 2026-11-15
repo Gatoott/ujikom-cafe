@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BahanBaku;
+use App\Models\Pesanan;
 use App\Services\BuatPesanan;
+use App\Services\UpdateStatusTersedia;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class PesananController
 {
@@ -33,5 +38,68 @@ class PesananController
             'message' => 'Pesanan berhasil dibuat.',
             'data' => $pesanan->load('details'),
         ], 201);
+    }
+
+    public function update(Pesanan $pesanan) {
+        if (Auth::user()->role !== 'kasir') {
+            abort(403);
+        }
+
+        if($pesanan->status === 'baru') {
+            $pesanan->update([
+                'status' => 'proses'
+            ]);
+
+            return back()->with('success', 'Berhasil update status pesanan');
+        }
+
+        if($pesanan->status === 'proses') {
+            $pesanan->update([
+                'status' => 'selesai'
+            ]);
+
+            return back()->with('success', 'Berhasil update status pesanan');
+        }
+
+        return back()->with('error', 'Pesanan berstatus {$pesanan->status} tidak bisa diubah lagi');
+    }
+
+    public function batalkan($id)
+    {
+        if (Auth::user()->role !== 'kasir') {
+            abort(403);
+        }
+
+        return DB::transaction(function () use ($id) {
+
+            $pesanan = Pesanan::with('details.menu.reseps')->lockForUpdate()->findOrFail($id);
+
+            if ($pesanan->status !== 'baru') {
+                return back()->with('error', 'Pesana ini tidak bisa dibatalkan');
+            }
+
+            $pengembalian = [];
+
+            foreach ($pesanan->details as $detail) {
+                foreach ($detail->menu->reseps as $resep) {
+                    $id_bahan = $resep->bahan_id;
+
+                    $pengembalian[$id_bahan] = ($pengembalian[$id_bahan] ?? 0) + ($resep->takaran * $detail->jumlah);
+                }
+            }
+
+            foreach ($pengembalian as $id_bahan => $jumlah) {
+                BahanBaku::where('id', $id_bahan)->increment('stok', $jumlah);
+            } 
+
+            $pesanan->update([
+                'status' => 'batal',
+            ]);
+
+            app(UpdateStatusTersedia::class)->update_status_tersedia();
+
+            return back()->with('success', 'Berhasil membatalkan pesanan');
+
+        });
     }
 }

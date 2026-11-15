@@ -5,32 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Pemesanan Menu - Kafe Senja</title>
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex h-screen bg-neutral-100">
 
-    <aside class="w-64 bg-neutral-800 text-white p-4 flex flex-col">
-        <div class="mb-8 px-2">
-            <h1 class="text-2xl font-bold text-yellow-400">Kafe Senja</h1>
-            <p class="text-sm">Kasir</p>
-        </div>
-
-        <nav class="flex flex-col gap-2 font-semibold">
-            <a href="/kasir" class="bg-yellow-400 text-black px-4 py-3 rounded-xl">Pemesanan Menu</a>
-            <a href="/pesanan" class="px-4 py-3">Antrian Pesanan</a>
-            <a href="#" class="px-4 py-3">Reset Password</a>
-        </nav>
-
-        <div class="mt-auto flex flex-col gap-3">
-            <button class="bg-neutral-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Ganti Password</button>
-            <button class="bg-red-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Logout</button>
-        </div>
-    </aside>
-
+    <x-sidebar/>
+    
     <main class="flex-1 p-8 overflow-y-auto">
         <h2 class="text-2xl font-bold mb-6">Pemesanan Menu</h2>
-
-        <div id="notif" class="hidden"></div>
 
         <div class="flex gap-3 mb-6">
             <input id="cari" type="text" placeholder="Cari menu..." oninput="filterMenu()"
@@ -46,7 +28,7 @@
                 <div class="kartu-menu bg-white rounded-2xl shadow p-4"
                     data-nama="{{ $menu->nama_menu }}" data-kategori="{{ $menu->kategori }}">
                     <h3 class="font-bold">{{ $menu->nama_menu }}</h3>
-                    <p class="text-xs text-neutral-500">{{ $menu->kategori }}</p>
+                    <p class="text-xs text-neutral-500">{{ $menu->kategori ?? null}}</p>
                     <p class="text-xl font-bold my-3">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
 
                     <button
@@ -232,23 +214,32 @@
             })
         }
 
-        let timerNotif
-
         function tampilNotif(pesan, sukses) {
-            let notif = document.getElementById('notif')
-
-            notif.className = 'fixed top-6 right-6 z-50 max-w-sm px-5 py-3 rounded-xl shadow-lg text-white font-semibold '
-                + (sukses ? 'bg-green-600' : 'bg-red-600')
-            notif.innerText = pesan
-
-            clearTimeout(timerNotif)
-            timerNotif = setTimeout(() => notif.classList.add('hidden'), sukses ? 3000 : 5000)
+            Swal.fire({
+                title: sukses ? 'Berhasil!' : 'Gagal!',
+                text: pesan,
+                icon: sukses ? 'success' : 'error',
+                confirmButtonText: 'Oke',
+                confirmButtonColor: '#eab308'
+            })
         }
-
         async function kirimPesanan(event) {
             event.preventDefault()
 
             if (!checkout()) return
+
+            let konfirmasi = await Swal.fire({
+                title: 'Buat Pesanan?',
+                text: 'Pastikan pesanan dan pembayaran sudah benar.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Buat Pesanan',
+                cancelButtonText: 'Periksa Lagi',
+                confirmButtonColor: '#eab308',
+                cancelButtonColor: '#737373'
+            })
+
+            if (!konfirmasi.isConfirmed) return
 
             let tombol = document.getElementById('btn-submit')
             tombol.disabled = true

@@ -47,4 +47,23 @@ class UserController
         
         return redirect('/kasir')->with('success', 'berhasil login');
     }
+
+    public function logout_kasir(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
+    }
+
+    public function logout_pelanggan(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Berhasil logout'
+        ]);
+    }
 }

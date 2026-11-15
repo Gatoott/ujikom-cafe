@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('manager')
             ->brandName('Cafe Senja')
             ->login(Login::class)
+            ->profile()
             ->colors([
                 'primary' => '#FFD900',
             ])

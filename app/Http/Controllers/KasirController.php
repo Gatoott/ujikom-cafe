@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Menu;
+use App\Models\Pesanan;
+use Illuminate\Support\Facades\Auth;
+
+class KasirController
+{
+    public function index()
+    {
+        $user = Auth::user();
+
+        if(!$user) {
+            return redirect('/login')->with('error', 'anda belum login');
+        }
+
+        if($user->role != 'kasir') {
+            abort(403);
+        }
+
+        $menus = Menu::all();
+
+        return view('kasir.kasir', compact('menus'));
+    }
+
+    public function pesanan()
+    {
+        $pesanans = Pesanan::with('details.menu')->latest()->get();
+
+        return view('kasir.antrian', compact('pesanans'));
+    }
+
+}

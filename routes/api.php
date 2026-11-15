@@ -8,5 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/login', [UserController::class, 'login_pelanggan']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/pesan', [PesananController::class, 'store']);
+    Route::post('/logout', [UserController::class, 'logout_pelanggan']);
+
+    Route::post('/pesanan', [PesananController::class, 'store']);
 });

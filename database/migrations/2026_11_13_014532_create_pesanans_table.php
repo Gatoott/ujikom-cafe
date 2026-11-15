@@ -22,7 +22,7 @@ return new class extends Migration
             $table->decimal('biaya_service', 12, 2);
             $table->decimal('pajak', 12, 2);
             $table->decimal('total_akhir', 12, 2);
-            $table->enum('status', ['baru', 'proses', 'selesai']);
+            $table->enum('status', ['baru', 'proses', 'selesai', 'batal']);
             $table->timestamps();
         });
     }
