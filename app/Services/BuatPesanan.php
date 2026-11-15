@@ -113,6 +113,8 @@ class BuatPesanan
                 $bahans->get($id)->decrement('stok', $dibutuhkan);
             }
 
+            app(UpdateStatusTersedia::class)->update();
+
             return $pesanan;
         });
     }

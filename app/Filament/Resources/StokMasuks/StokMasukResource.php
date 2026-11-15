@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class StokMasukResource extends Resource
 {
@@ -23,6 +24,16 @@ class StokMasukResource extends Resource
     protected static ?string $recordTitleAttribute = 'bahan_id';
 
     protected static ?string $pluralLabel = 'Stok Masuk';
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
 
     public static function form(Schema $schema): Schema
     {
