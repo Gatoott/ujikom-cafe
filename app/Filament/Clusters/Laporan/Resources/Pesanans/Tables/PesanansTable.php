@@ -18,7 +18,10 @@ class PesanansTable
                 TextColumn::make('kode_pesanan')
                     ->searchable(),
                 TextColumn::make('kasir.username')
-                    ->numeric()
+                    ->placeholder('-')
+                    ->searchable(),
+                TextColumn::make('pelanggan.no_hp')
+                    ->placeholder('-')
                     ->searchable(),
                 TextColumn::make('metode_bayar')
                     ->badge()

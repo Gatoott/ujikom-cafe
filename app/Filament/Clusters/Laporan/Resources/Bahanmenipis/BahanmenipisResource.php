@@ -25,6 +25,7 @@ class BahanmenipisResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?int $navigationSort = 2;
     protected static ?string $cluster = LaporanCluster::class;
 
     protected static ?string $recordTitleAttribute = 'nama_bahan';

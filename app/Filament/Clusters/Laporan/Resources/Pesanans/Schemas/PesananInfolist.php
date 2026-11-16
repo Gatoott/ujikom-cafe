@@ -15,8 +15,10 @@ class PesananInfolist
                 TextEntry::make('no_meja')
                     ->numeric(),
                 TextEntry::make('kasir.username')
+                    ->label('Kasir')
                     ->placeholder('-'),
-                TextEntry::make('pelanggan.username')
+                TextEntry::make('pelanggan.no_hp')
+                    ->label('Pelanggan')
                     ->placeholder('-'),
                 TextEntry::make('metode_bayar')
                     ->badge()

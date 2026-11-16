@@ -86,7 +86,7 @@ class SinkronHargaAction
 
                                 TextInput::make('hpp_baru')
                                     ->label('HPP Baru')
-                                    ->inputMode('decimal')
+                                    // ->inputMode('decimal')
                                     ->prefix('Rp')
                                     ->disabled(),
 

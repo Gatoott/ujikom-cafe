@@ -19,7 +19,7 @@ class StokMasukResource extends Resource
 {
     protected static ?string $model = StokMasuk::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBoxArrowDown;
 
     protected static ?string $recordTitleAttribute = 'bahan_id';
 

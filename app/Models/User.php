@@ -35,7 +35,7 @@ class User extends Authenticatable implements FilamentUser, HasName
 
     public function getFilamentName(): string
     {
-        return $this->nama ?? 'Manager';
+        return $this->username ?? 'Manager';
     }
 
     public function canAccessPanel(Panel $panel): bool
