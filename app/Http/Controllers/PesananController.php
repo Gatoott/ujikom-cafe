@@ -102,4 +102,10 @@ class PesananController
 
         });
     }
+
+    public function struk($kode) {
+        $pesanan = Pesanan::with('details')->where('kode_pesanan', $kode)->firstOrFail();
+        
+        return view('struk', compact('pesanan'));
+    }
 }
