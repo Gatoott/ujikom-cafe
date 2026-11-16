@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\Pesanan;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class KasirController
@@ -30,6 +31,12 @@ class KasirController
         $pesanans = Pesanan::with('details.menu')->latest()->get();
 
         return view('kasir.antrian', compact('pesanans'));
+    }
+
+    public function reset_pw() {
+        $pelanggans = User::where('role', 'pelanggan')->get();
+
+        return view('kasir.reset', compact('pelanggans'));
     }
 
 }

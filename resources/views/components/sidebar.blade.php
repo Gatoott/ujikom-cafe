@@ -13,9 +13,9 @@
     <div class="mt-auto flex flex-col gap-3 w-full">
         <button type="button" class="w-full bg-neutral-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Ganti Password</button>
 
-        <form action="/logout" method="post" class="w-full">
+        <form action="/logout" method="post" class="w-full" onsubmit="return konfirmasi(event, 'Yakin ingin logout?', 'Kamu akan kelaur dari akun ini', 'warning')">
             @csrf
-            <button type="button" class="w-full bg-red-600 py-3 rounded-xl text-sm font-semibold cursor-pointer" onclick="konfirmasiLogout()">Logout</button>
+            <button type="submit" class="w-full bg-red-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Logout</button>
         </form>
     </div>
 </aside>

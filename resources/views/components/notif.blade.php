@@ -1,11 +1,15 @@
 @if (session('success'))
     <script>
-        tampilNotif(@json(session('success')), true)
+        window.addEventListener('DOMContentLoaded', function () {
+            tampilNotif(@json(session('success')), true);
+        });
     </script>
 @endif
 
 @if (session('error'))
     <script>
-        tampilNotif(@json(session('error')), false)
+        window.addEventListener('DOMContentLoaded', function () {
+            tampilNotif(@json(session('error')), false);
+        });
     </script>
 @endif

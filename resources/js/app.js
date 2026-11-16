@@ -13,19 +13,21 @@ window.tampilNotif = function(pesan, sukses) {
     })
 }
 
-window.konfirmasiLogout = function() {
+window.konfirmasi = function(event, judul, pesan, icon) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
     Swal.fire({
-        title: 'Yakin ingin logout?',
-        text: 'Kamu akan keluar dari akun ini.',
-        icon: 'warning',
+        title: judul,
+        text: pesan,
+        icon: icon,
         showCancelButton: true,
-        confirmButtonText: 'Ya, Logout',
-        cancelButtonText: 'Batal',
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Ya',
+        cancelButtonText: 'Kembali',
     }).then((result) => {
         if (result.isConfirmed) {
-            document.getElementById('form-logout').submit();
+            form.submit();
         }
     });
 }

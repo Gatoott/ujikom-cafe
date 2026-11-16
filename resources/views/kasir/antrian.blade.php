@@ -41,9 +41,9 @@
 
                     <p class="text-lg font-bold mt-3">Total: Rp {{ number_format($pesanan->total_akhir, 0, ',', '.') }}</p>
 
-                    <div class="flex gap-3 mt-4">
+                    <div class="flex gap-3 mt-4 text-center">
                         @if ($pesanan->status === 'baru')
-                            <form action="/batal/pesanan/{{ $pesanan->id }}" method="POST" onsubmit="return konfirmasi(event)" class="flex-1">
+                            <form action="/batal/pesanan/{{ $pesanan->id }}" method="POST" onsubmit="return konfirmasi(event, 'Batalkan pesanan?', 'Yakin ingin membatalkan pesanan ini?', 'warning')" class="flex-1">
                                 @csrf
                                 @method('PUT')
                                 <button class="w-full py-2 rounded-xl border border-red-600 text-red-600 font-semibold cursor-pointer">Batalkan</button>
@@ -51,14 +51,23 @@
                         @endif
 
                         @if ($pesanan->status === 'batal' || $pesanan->status === 'selesai')
-                                <button class="w-full py-2 rounded-xl border font-semibold cursor-pointer">Lihat Struk</button>
+                                <a href="/struk/{{ $pesanan->kode_pesanan }}" class="w-full py-2 rounded-xl border font-semibold cursor-pointer">Lihat Struk</a>
                         @endif
 
                         @if (in_array($pesanan->status, ['baru', 'proses']))
-                            <form action="/update/pesanan/{{ $pesanan->id }}" method="POST" class="flex-1">
+                            <form action="/update/pesanan/{{ $pesanan->id }}" method="POST"
+                                onsubmit="return konfirmasi(
+                                    event,
+                                    '{{ $pesanan->status === 'baru' ? 'Bayar pesanan?' : 'Selesaikan pesanan?' }}',
+                                    '{{ $pesanan->status === 'baru' ? 'Yakin ingin membayar pesanan ini?' : 'Yakin ingin menyelesaikan pesanan ini?' }}',
+                                    'question'
+                                )"
+                                class="flex-1">
+
                                 @csrf
                                 @method('PUT')
-                                <button class="w-full py-2 rounded-xl bg-yellow-400 font-bold cursor-pointer">
+
+                                <button type="submit" class="w-full py-2 rounded-xl bg-yellow-400 font-bold cursor-pointer">
                                     {{ $pesanan->status === 'baru' ? 'Bayar' : 'Selesaikan' }}
                                 </button>
                             </form>
@@ -98,24 +107,7 @@
             document.getElementById('kosong').classList.toggle('hidden', document.querySelector('.kartu-pesanan:not(.hidden)') !== null)
         }
 
-        function konfirmasi(event) {
-            event.preventDefault();
-
-            const form = event.currentTarget;
-
-            Swal.fire({
-                title: 'Batalkan Pesanan?',
-                text: 'Yakin ingin membatalkan pesanan ini?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Ya, Batalkan',
-                cancelButtonText: 'Kembali',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    form.submit();
-                }
-            });
-        }
+        
 
         filterPesanan()
     </script>

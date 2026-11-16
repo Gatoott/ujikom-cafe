@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UserController
 {
@@ -44,6 +47,10 @@ class UserController
         }
 
         $request->session()->regenerate();
+
+        if(Auth::user()->role === 'manager') {
+            return redirect('/manager')->with('success', 'berhasil login');
+        }
         
         return redirect('/kasir')->with('success', 'berhasil login');
     }
@@ -65,5 +72,20 @@ class UserController
         return response()->json([
             'message' => 'Berhasil logout'
         ]);
+    }
+
+    public function reset_pw_pelanggan(User $user) {
+        if(Auth::user()->role != 'kasir') {
+            abort(403);
+        }
+
+        $pasword_baru = 'cafe-'. Str::random(4);
+
+        $user->update([
+            'password' => Hash::make($pasword_baru),
+            'is_password_sementara' => true,
+        ]);
+
+        return back()->with('success', 'Berhasil ganti password. Password baru: '. $pasword_baru);
     }
 }

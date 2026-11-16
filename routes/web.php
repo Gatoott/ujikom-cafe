@@ -21,8 +21,14 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
     Route::get('/pesanan', [KasirController::class, 'pesanan'])->name('kasir.pesanan');
+    Route::get('/reset-password', [KasirController::class, 'reset_pw']);
+
     Route::post('/kasir/pesanan', [PesananController::class, 'store']);
 
     Route::put('/update/pesanan/{pesanan}', [PesananController::class, 'update']);
     Route::put('/batal/pesanan/{pesanan}', [PesananController::class, 'batalkan']);
+
+    Route::get('/struk/{kode}', [PesananController::class, 'struk'])->name('struk');
+
+    Route::put('/reset-password/{user}', [UserController::class, 'reset_pw_pelanggan']);
 });
