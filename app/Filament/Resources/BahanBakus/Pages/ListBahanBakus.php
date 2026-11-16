@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\BahanBakus\Pages;
 
+use App\Filament\Imports\BahanBakuImporter;
 use App\Filament\Resources\BahanBakus\Action\SinkronHargaAction;
 use App\Filament\Resources\BahanBakus\BahanBakuResource;
 use Filament\Actions\CreateAction;
+use Filament\Actions\ImportAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListBahanBakus extends ListRecords
@@ -15,7 +17,9 @@ class ListBahanBakus extends ListRecords
     {
         return [
             CreateAction::make(),
-            SinkronHargaAction::make()
+            SinkronHargaAction::make(),
+            ImportAction::make()
+                ->importer(BahanBakuImporter::class)
         ];
     }
 }

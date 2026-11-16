@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('username')->unique()->nullable();
             $table->string('password');
             $table->enum('role', ['manager', 'kasir', 'pelanggan']);
-            $table->boolean('cwz')->default(false);
+            $table->boolean('is_password_sementara')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

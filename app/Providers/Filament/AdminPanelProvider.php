@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Cafe Senja')
             ->login(Login::class)
             ->profile(EditProfile::class)
+            ->databaseNotifications()
             ->colors([
                 'primary' => '#FFD900',
             ])

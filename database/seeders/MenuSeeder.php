@@ -14,6 +14,7 @@ class MenuSeeder extends Seeder
     public function run(): void
     {
         Menu::create([
+            'kode_menu' => 'MNU-015',
             'nama_menu' => 'Es Kopi Susu Gula Aren',
             'kategori' => 'minuman',
             'harga' => 22000,
@@ -22,6 +23,7 @@ class MenuSeeder extends Seeder
         ]);
 
         Menu::create([
+            'kode_menu' => 'MNU-016',
             'nama_menu' => 'Hot Caffe Latte',
             'kategori' => 'minuman',
             'harga' => 25000,

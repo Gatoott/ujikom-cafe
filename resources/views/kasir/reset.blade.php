@@ -38,7 +38,7 @@
                                     @csrf
                                     @method('PUT')
 
-                                    <button class="bg-primary text-center p-2 w-1/4 font-semibold rounded-lg">Reset Password</button>
+                                    <button class="bg-primary text-center p-2 w-1/4 font-semibold rounded-lg cursor-pointer">Reset Password</button>
                                 </form>
                             </td>
                         </tr>

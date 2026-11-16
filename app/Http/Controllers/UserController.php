@@ -10,32 +10,6 @@ use Illuminate\Support\Str;
 
 class UserController
 {
-    public function login_pelanggan(Request $request) {
-        $credentials = $request->validate([
-            'no_hp' => 'required',
-            'password' => 'required',
-        ]);
-
-        if(!Auth::attempt($credentials)) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Nomer HP atau password salah'
-            ], 401);
-        }
-
-        $user = Auth::user();
-
-        $token = $user->createToken('auth-sanctum')->plainTextToken;
-        
-        return response()->json([
-            'status' => 'succes',
-            'message' => 'Berhasil login',
-            'data' => $user,
-            'token' => $token
-        ], 200);
-    }
-
-
     public function login_kasir(Request $request) {
         $credentials = $request->validate([
             'username' => 'required',
@@ -55,25 +29,6 @@ class UserController
         return redirect('/kasir')->with('success', 'berhasil login');
     }
 
-    public function logout_kasir(Request $request)
-    {
-        Auth::logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect('/login');
-    }
-
-    public function logout_pelanggan(Request $request)
-    {
-        $request->user()->currentAccessToken()->delete();
-
-        return response()->json([
-            'message' => 'Berhasil logout'
-        ]);
-    }
-
     public function reset_pw_pelanggan(User $user) {
         if(Auth::user()->role != 'kasir') {
             abort(403);
@@ -88,4 +43,49 @@ class UserController
 
         return back()->with('success', 'Berhasil ganti password. Password baru: '. $pasword_baru);
     }
+
+    public function logout_kasir(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
+    }
+
+    public function update_pw(Request $request) {
+        $validated = $request->validate([
+            'password' => 'required|confirmed',
+        ]);
+
+        $user = Auth::user();
+
+        if(!$user->is_password_sementara) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Anda bukan kasir'
+            ], 403);
+        }
+
+        $user->update([
+            'password' => Hash::make($validated['password']),
+            'is_password_sementara' => false
+        ]);
+        
+        return response()->json([
+            'status' => 'succes',
+            'message' => 'Berhasil mengubah password'
+        ], 200);
+    }
+
+    public function logout_pelanggan(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Berhasil logout'
+        ]);
+    }
+    
 }
