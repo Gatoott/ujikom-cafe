@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BahanBaku;
+use App\Models\Menu;
 use App\Models\Pesanan;
 use App\Services\BuatPesanan;
 use App\Services\UpdateStatusTersedia;
@@ -12,8 +13,53 @@ use Illuminate\Support\Facades\DB;
 
 class PesananController
 {
+    public function index() {
+        $menus = Menu::with('kategori')->get();
+
+        return response()->json([
+            'menu' => $menus,
+        ], 201);
+    }
+
+    public function riwayat() {
+        $user = Auth::user();
+
+        if(!$user) {
+            return response()->json([
+                'message' => 'anda belum login'
+            ], 401);
+        }
+
+        $pesanan = Pesanan::where('pelanggan_id', $user->id)->get();
+
+        return response()->json([
+            'pesanan' => $pesanan
+        ]);
+    }
+
+    public function struk($kode) {
+        $user = Auth::user();
+
+        if(!$user) {
+            return response()->json([
+                'message' => 'anda belum login'
+            ], 401);
+        }
+
+        if($user->role === 'kasir') {
+            $pesanan = Pesanan::with('details')->where('kode_pesanan', $kode)->firstOrFail();
+            
+            return view('struk', compact('pesanan'));
+        }
+        $pesanan = Pesanan::with('details')->where('kode_pesanan', $kode)->where('pelanggan_id', $user->id)->firstOrFail();
+
+        return response()->json([
+            'pesanan' => $pesanan,
+        ]);
+    }
+
     public function store(Request $request, BuatPesanan $buatPesanan) {
-         $user = $request->user();
+        $user = $request->user();
 
         $kasir_id = $user->role === 'kasir' ? $user->id : null;
         $pelanggan_id = $user->role === 'pelanggan' ? $user->id : null;
@@ -101,11 +147,5 @@ class PesananController
             return back()->with('success', 'Berhasil membatalkan pesanan');
 
         });
-    }
-
-    public function struk($kode) {
-        $pesanan = Pesanan::with('details')->where('kode_pesanan', $kode)->firstOrFail();
-        
-        return view('struk', compact('pesanan'));
     }
 }
