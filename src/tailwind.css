@@ -1,0 +1,27 @@
+@import "@ionic/react/css/core.css" layer(ionic);
+@import "@ionic/react/css/normalize.css" layer(ionic);
+@import "@ionic/react/css/structure.css" layer(ionic);
+@import "@ionic/react/css/typography.css" layer(ionic);
+
+
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #FFD900;
+    --color-second: #2E2E2E;
+    --color-putih-dikit: #f1f0f0;
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  --border: 1px solid #eeeeee;
+}
+
+ion-tab-button {
+  --color: #999999;
+  --color-selected: #000000;
+}
+
+ion-tab-button.tab-selected {
+  font-weight: bold;
+}

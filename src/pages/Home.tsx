@@ -1,26 +1,107 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 
-import ExploreContainer from '../components/ExploreContainer';
-import './Home.css';
+import { useEffect, useState } from 'react';
+import { IonPage, IonContent } from '@ionic/react';
+import Card from '../components/Card';
+import Header from '../components/Header';
+import Kategori from '../components/Kategori';
+import CartBar from '../components/CartBar';
+import { useCart } from '../Contexts/CartContext';
 
-const Home: React.FC = () => {
+type Menu = {
+  id: number;
+  nama_menu: string;
+  harga: string;
+  is_aktif: number;
+  status: string;
+  kategori: {
+    id: number;
+    nama_kategori: string;
+  };
+};
+
+type ResponseMenu = {
+  menu: Menu[];
+};
+
+function Home() {
+  const [daftarMenu, setMenu] = useState<Menu[]>([]);
+  const [kategoriAktif, setKategoriAktif] = useState('Semua');
+
+  const { keranjang, tambah } = useCart();
+
+  const getBarang = async () => {
+    try {
+      const response = await fetch(
+        'http://192.168.13.43:8000/api/menu'
+      );
+
+      if (!response.ok) {
+        throw new Error('Gagal mengambil data menu');
+      }
+
+      const data: ResponseMenu = await response.json();
+
+      setMenu(data.menu);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    getBarang();
+  }, []);
+
+  const menuTampil = kategoriAktif === 'Semua' ? daftarMenu : daftarMenu.filter((menu) => menu.kategori?.nama_kategori === kategoriAktif);
+
+  const totalItem = keranjang.reduce(
+    (total, item) => total + item.qty,
+    0
+  );
+
+  const totalHarga = keranjang.reduce(
+    (total, item) => total + item.harga * item.qty,
+    0
+  );
+
+  const total = totalHarga + (0.15 * totalHarga);
+
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonTitle>Blank</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent fullscreen>
-        <IonHeader collapse="condense">
-          <IonToolbar>
-            <IonTitle size="large">Blank</IonTitle>
-          </IonToolbar>
-        </IonHeader>
-        <ExploreContainer />
+      <IonContent>
+        <div className="min-h-screen w-full bg-putih-dikit text-black">
+          <Header title="Kafe Senja" color="primary" />
+
+          <Kategori
+            aktif={kategoriAktif}
+            setPilih={setKategoriAktif}
+          />
+
+          <div className="grid grid-cols-2 gap-3 p-4 pb-28">
+            {menuTampil.map((menu) => (
+              <Card
+                key={menu.id}
+                nama={menu.nama_menu}
+                harga={Number(menu.harga)}
+                onTambah={() => tambah({
+                  id: menu.id,
+                  nama: menu.nama_menu,
+                  harga: Number(menu.harga),
+                  qty: 1,
+                })}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div slot="fixed" className="bottom-0 left-0 right-0 z-50 w-full">
+          <CartBar
+            totalItem={totalItem}
+            totalHarga={total}
+          />
+        </div>
       </IonContent>
     </IonPage>
   );
-};
+}
 
 export default Home;
