@@ -29,11 +29,11 @@ function Home() {
 
   const { keranjang, tambah } = useCart();
 
+  const url = import.meta.env.VITE_API_URL
+
   const getBarang = async () => {
     try {
-      const response = await fetch(
-        'http://192.168.13.43:8000/api/menu'
-      );
+      const response = await fetch(`${url}/menu`);
 
       if (!response.ok) {
         throw new Error('Gagal mengambil data menu');

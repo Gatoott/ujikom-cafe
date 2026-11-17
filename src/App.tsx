@@ -35,6 +35,7 @@ import './theme/variables.css';
 import './tailwind.css';
 import Tabs from './components/Tabs';
 import { CartProvider } from './Contexts/CartContext';
+import Login from './pages/Auth/Login';
 
 setupIonicReact();
 
@@ -43,7 +44,9 @@ const App: React.FC = () => (
     <IonApp>
       <IonReactRouter>
         <IonRouterOutlet>
+          <Route path="/login" element={<Login />} />\
           <Route path="/*" element={<Tabs />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
         </IonRouterOutlet>
       </IonReactRouter>
     </IonApp>

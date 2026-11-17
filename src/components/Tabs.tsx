@@ -4,8 +4,8 @@ import {
   cartOutline,
   timeOutline,
 } from 'ionicons/icons';
-import { Route } from "react-router";
 import Home from "../pages/Home";
+import { Route } from "react-router";
 
 function Tabs() {
   return (
