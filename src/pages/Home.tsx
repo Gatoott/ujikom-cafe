@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import Kategori from '../components/Kategori';
 import CartBar from '../components/CartBar';
 import { useCart } from '../Contexts/CartContext';
+import { useNavigate } from 'react-router';
 
 type Menu = {
   id: number;
@@ -24,6 +25,11 @@ type ResponseMenu = {
 };
 
 function Home() {
+  const token = localStorage.getItem("token")
+  const navigate = useNavigate()
+  if(!token) {
+    navigate('/login')
+  }
   const [daftarMenu, setMenu] = useState<Menu[]>([]);
   const [kategoriAktif, setKategoriAktif] = useState('Semua');
 
