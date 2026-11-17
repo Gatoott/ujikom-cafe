@@ -17,7 +17,8 @@ class ListBahanBakus extends ListRecords
     {
         return [
             CreateAction::make(),
-            SinkronHargaAction::make(),
+            SinkronHargaAction::make()
+                ->color('info'),
             ImportAction::make()
                 ->importer(BahanBakuImporter::class)
         ];

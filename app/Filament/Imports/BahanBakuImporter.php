@@ -63,23 +63,18 @@ class BahanBakuImporter extends Importer
         $harga = (float) $this->record->harga;
         $satuan = strtolower(trim($this->record->satuan_dasar));
 
-        switch ($satuan) {
-            case 'kg':
-                $stok *= 1000;
-                $harga /= 1000;
-                $satuan = 'g';
-                break;
+        if ($satuan === 'kg') {
+            $stok *= 1000;
+            $harga /= 1000;
+            $satuan = 'g';
 
-            case 'gram':
-                $satuan = 'g';
-                break;
+        } elseif ($satuan === 'gram') {
+            $satuan = 'g';
 
-            case 'liter':
-            case 'l':
-                $stok *= 1000;
-                $harga /= 1000;
-                $satuan = 'ml';
-                break;
+        } elseif ($satuan === 'liter' || $satuan === 'l') {
+            $stok *= 1000;
+            $harga /= 1000;
+            $satuan = 'ml';
         }
 
         $this->record->stok = $stok;
