@@ -6,13 +6,14 @@ import {
 } from 'ionicons/icons';
 import Home from "../pages/Home";
 import { Route } from "react-router";
+import Keranjang from "../pages/Keranjang";
 
 function Tabs() {
   return (
     <IonTabs>
       <IonRouterOutlet>
         <Route path="/home" element={<Home />} />
-        <Route path="/keranjang" />
+        <Route path="/keranjang" element={<Keranjang/>}/>
         <Route path="/riwayat" />
       </IonRouterOutlet>
 

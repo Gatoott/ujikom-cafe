@@ -31,8 +31,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  function ubahQty(id: number, perubahan: number) {
+    setKeranjang(
+      keranjang
+        .map((data) =>
+          data.id === id ? { ...data, qty: data.qty + perubahan } : data
+        )
+        .filter((data) => data.qty > 0)
+    );
+  }
+
+  function kosongkan() {
+    setKeranjang([]);
+  }
+
   return (
-    <CartContext.Provider value={{ keranjang, tambah }}>
+    <CartContext.Provider value={{ keranjang, tambah, ubahQty, kosongkan }}>
       {children}
     </CartContext.Provider>
   );
