@@ -9,13 +9,60 @@ function rupiah(angka: number) {
 }
 
 function Keranjang() {
-  const { keranjang, ubahQty } = useCart();
+  const url = import.meta.env.VITE_API_URL;
+  const navigate = useNavigate();
+  const { keranjang, ubahQty, kosongkan } = useCart();
 
   const [noMeja, setNoMeja] = useState(1);
   const [metode, setMetode] = useState<"qris" | "tunai">("qris");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const subtotal = keranjang.reduce((t, item) => t + item.harga * item.qty, 0);
   const biaya = subtotal * 0.15; 
   const totalAkhir = subtotal + biaya;
+
+  async function buatPesanan() {
+    setError("");
+    setLoading(true);
+
+    try {
+      const token = localStorage.getItem("token");
+
+      const res = await fetch(`${url}/pesanan`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          no_meja: noMeja,
+          metode_bayar: metode,
+          items: keranjang.map((item) => ({
+            menu_id: item.id,
+            jumlah: item.qty,
+          })),
+        }),
+      });
+
+      const result = await res.json();
+
+      if (!res.ok) {
+        const pesan = result.errors
+          ? (Object.values(result.errors).flat()[0] as string)
+          : result.message;
+        throw new Error(pesan || "Gagal membuat pesanan");
+      }
+
+      kosongkan();
+      navigate("/riwayat");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <IonPage>
@@ -91,6 +138,7 @@ function Keranjang() {
                         <p className="text-xs text-gray-600">Bayar langsung dengan uang pas ke kasir</p>
                     </div>
                 </label>
+                {error && <p className="text-red-500 text-sm mt-3">{error}</p>}
               </div>
             )}
           </div>
@@ -110,12 +158,12 @@ function Keranjang() {
             </div>
 
             <div className="flex justify-between items-center py-3">
-                    <span className="font-bold">TOTAL AKHIR</span>
-                    <span className="font-bold text-lg">{rupiah(totalAkhir)}</span>
-                  </div>
-            <button className="w-full p-3 font-bold rounded-xl bg-primary disabled:opacity-50">
-              Buat Pesanan & Bayar
-            </button>
+              <span className="font-bold">TOTAL AKHIR</span>
+              <span className="font-bold text-lg">{rupiah(totalAkhir)}</span>
+            </div>
+            <button onClick={buatPesanan} disabled={loading} className="w-full p-3 font-bold rounded-xl bg-primary disabled:opacity-50">
+                {loading ? "Memproses..." : "Buat Pesanan & Bayar"}
+                </button>
           </div>
         )}
       </IonContent>

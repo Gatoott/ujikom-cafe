@@ -88,6 +88,7 @@ function Home() {
                 key={menu.id}
                 nama={menu.nama_menu}
                 harga={Number(menu.harga)}
+                habis={menu.status === "habis"}
                 onTambah={() => tambah({
                   id: menu.id,
                   nama: menu.nama_menu,
@@ -100,10 +101,7 @@ function Home() {
         </div>
 
         <div slot="fixed" className="bottom-0 left-0 right-0 z-50 w-full">
-          <CartBar
-            totalItem={totalItem}
-            totalHarga={total}
-          />
+          <CartBar totalItem={totalItem} totalHarga={total}/>
         </div>
       </IonContent>
     </IonPage>

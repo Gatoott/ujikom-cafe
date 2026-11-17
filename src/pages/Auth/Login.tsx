@@ -58,7 +58,7 @@ function Login () {
             <HeaderAuth/>
             <div className="p-4">
                 <Nav mode={mode} setMode={setMode}/>
-                <CardLogin mode={mode} setNoHp={setNoHp} setPassword={setPassword} setKonfirmasi={setKonfirmasi} loginRegis={loginRegis}/>
+                <CardLogin mode={mode} setNoHp={setNoHp} setPassword={setPassword} setKonfirmasi={setKonfirmasi} loginRegis={loginRegis} error={error} loading={loading}/>
             </div>
         </div>
     );
