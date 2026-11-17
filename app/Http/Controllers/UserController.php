@@ -54,38 +54,6 @@ class UserController
         return redirect('/login');
     }
 
-    public function update_pw(Request $request) {
-        $validated = $request->validate([
-            'password' => 'required|confirmed',
-        ]);
-
-        $user = Auth::user();
-
-        if(!$user->is_password_sementara) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Anda bukan kasir'
-            ], 403);
-        }
-
-        $user->update([
-            'password' => Hash::make($validated['password']),
-            'is_password_sementara' => false
-        ]);
-        
-        return response()->json([
-            'status' => 'succes',
-            'message' => 'Berhasil mengubah password'
-        ], 200);
-    }
-
-    public function logout_pelanggan(Request $request)
-    {
-        $request->user()->currentAccessToken()->delete();
-
-        return response()->json([
-            'message' => 'Berhasil logout'
-        ]);
-    }
+    
     
 }
