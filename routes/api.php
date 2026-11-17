@@ -1,14 +1,20 @@
 <?php
 
+use App\Http\Controllers\MenuContoller;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\UserApiController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [UserController::class, 'login_pelanggan']);
+Route::post('/login', [UserApiController::class, 'login']);
+Route::post('/register', [UserApiController::class, 'register']);
+Route::post('/logour', [UserApiController::class, 'logour']);
+Route::get('/menu', [MenuContoller::class, 'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout_pelanggan']);
 
     Route::post('/pesanan', [PesananController::class, 'store']);
+    Route::get('/riwayat', [PesananController::class, 'riwayat']);
+    Route::get('/struk/{kode}', [PesananController::class, 'struk']);
 });

@@ -17,6 +17,7 @@ class BahanBakuImporter extends Importer
     {
         return [
             ImportColumn::make('kode_bahan')
+                ->guess(['kode', 'kode_menu'])
                 ->requiredMapping()
                 ->rules(['required', 'string', 'max:255']),
 
@@ -25,11 +26,13 @@ class BahanBakuImporter extends Importer
                 ->rules(['required', 'string', 'max:255']),
 
             ImportColumn::make('stok')
+                ->guess(['stok_awal'])
                 ->requiredMapping()
                 ->numeric(decimalPlaces: 2)
                 ->rules(['required', 'numeric', 'min:0']),
 
             ImportColumn::make('satuan_dasar')
+                ->guess(['satuan'])
                 ->requiredMapping()
                 ->castStateUsing(fn (string $state): string => strtolower(trim($state)))
                 ->rules([
@@ -38,6 +41,7 @@ class BahanBakuImporter extends Importer
                 ]),
 
             ImportColumn::make('harga')
+                ->guess(['harga_per_satuan'])
                 ->requiredMapping()
                 ->numeric(decimalPlaces: 2)
                 ->rules(['required', 'numeric', 'min:0']),

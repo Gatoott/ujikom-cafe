@@ -16,7 +16,7 @@ class MenuInfolist
                 ImageEntry::make('image')
                     ->placeholder('-'),
                 TextEntry::make('nama_menu'),
-                TextEntry::make('kategori')
+                TextEntry::make('kategori.nama_kategori')
                     ->placeholder('-'),
                 TextEntry::make('harga')
                     ->money("IDR"),

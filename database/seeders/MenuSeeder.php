@@ -16,7 +16,7 @@ class MenuSeeder extends Seeder
         Menu::create([
             'kode_menu' => 'MNU-015',
             'nama_menu' => 'Es Kopi Susu Gula Aren',
-            'kategori' => 'minuman',
+            'kategori_id' => 1,
             'harga' => 22000,
             'is_aktif' => true,
             'status' => 'tersedia',
@@ -25,7 +25,7 @@ class MenuSeeder extends Seeder
         Menu::create([
             'kode_menu' => 'MNU-016',
             'nama_menu' => 'Hot Caffe Latte',
-            'kategori' => 'minuman',
+            'kategori_id' => 1,
             'harga' => 25000,
             'is_aktif' => true,
             'status' => 'tersedia',

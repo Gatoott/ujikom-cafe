@@ -21,10 +21,19 @@ class MenusTable
                     ->placeholder("-"),
                 TextColumn::make('nama_menu')
                     ->searchable(),
-                TextColumn::make('kategori')
+                TextColumn::make('kategori.nama_kategori')
                     ->searchable()
                     ->placeholder("-"),
                 TextColumn::make('harga')
+                    ->label('Harga Jual')
+                    ->money('IDR', locale: 'id')
+                    ->sortable(),
+                TextColumn::make('hpp')
+                    ->label('Harga Pokok Penjualan')
+                    ->money('IDR', locale: 'id')
+                    ->sortable(),
+                TextColumn::make('margin')
+                    ->label('Margin')
                     ->money('IDR', locale: 'id')
                     ->sortable(),
                 IconColumn::make('is_aktif')

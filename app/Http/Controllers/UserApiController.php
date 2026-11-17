@@ -7,17 +7,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
-class UserApiContoller
+class UserApiController
 {
     public function register(Request $request) {
         $validated = $request->validate([
             'no_hp'    => 'required|string|min:10|max:15|unique:users,no_hp',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
         ]);
 
         $user = User::create([
             'no_hp'    => $validated['no_hp'],
             'password' => Hash::make($validated['password']),
+            'role' => 'pelanggan'
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;

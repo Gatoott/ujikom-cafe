@@ -7,7 +7,7 @@
     <nav class="flex flex-col gap-2 font-semibold">
         <a href="/kasir" class="{{ request()->is('kasir') ? 'bg-yellow-400 text-black rounded-xl' : '' }} px-4 py-3">Pemesanan Menu</a>
         <a href="/pesanan" class="{{ request()->is('pesanan') ? 'bg-yellow-400 text-black rounded-xl' : '' }} px-4 py-3">Antrian Pesanan</a>
-        <a href="#" class="{{ request()->is('reset-password') ? 'bg-yellow-400 text-black rounded-xl' : '' }} px-4 py-3">Reset Password</a>
+        <a href="/reset-password" class="{{ request()->is('reset-password') ? 'bg-yellow-400 text-black rounded-xl' : '' }} px-4 py-3">Reset Password</a>
     </nav>
 
     <div class="mt-auto flex flex-col gap-3 w-full">

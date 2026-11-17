@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['image', 'nama_menu', 'kategori', 'harga', 'is_aktif', 'status'])]
 class Menu extends Model
 {
+    public function kategori() {
+        return $this->belongsTo(Kategori::class);
+    }
+
     public function reseps() {
         return $this->hasMany(Resep::class);
     }

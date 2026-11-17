@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('menus', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('kategori_id')->constrained('kategoris')->cascadeOnDelete();
             $table->string('kode_menu')->unique();
             $table->string('image')->nullable();
             $table->string('nama_menu');
-            $table->string('kategori')->nullable();
             $table->decimal('harga', 12, 2);
             $table->boolean('is_aktif')->default(true);
             $table->enum('status', ['tersedia', 'habis'])->default('tersedia');

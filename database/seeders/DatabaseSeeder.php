@@ -17,7 +17,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             BahanSeeder::class,
-            // MenuSeeder::class,
+            KategoriSeeder::class,
+            MenuSeeder::class,
             ResepSeeder::class,
             PesananSeeder::class,
             DetailPesananSeeder::class,

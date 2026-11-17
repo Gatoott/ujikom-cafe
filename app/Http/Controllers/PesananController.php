@@ -13,14 +13,6 @@ use Illuminate\Support\Facades\DB;
 
 class PesananController
 {
-    public function index() {
-        $menus = Menu::with('kategori')->get();
-
-        return response()->json([
-            'menu' => $menus,
-        ], 201);
-    }
-
     public function riwayat() {
         $user = Auth::user();
 
@@ -30,7 +22,7 @@ class PesananController
             ], 401);
         }
 
-        $pesanan = Pesanan::where('pelanggan_id', $user->id)->get();
+        $pesanan = Pesanan::where('pelanggan_id', $user->id)->latest()->get();
 
         return response()->json([
             'pesanan' => $pesanan
@@ -51,7 +43,19 @@ class PesananController
             
             return view('struk', compact('pesanan'));
         }
-        $pesanan = Pesanan::with('details')->where('kode_pesanan', $kode)->where('pelanggan_id', $user->id)->firstOrFail();
+        $pesanan = Pesanan::with('details.menu')->where('kode_pesanan', $kode)->where('pelanggan_id', $user->id)->first();
+
+        if (!$pesanan) {
+            return response()->json([
+                'message' => 'Struk tidak ditemukan',
+            ], 404);
+        }
+
+        if ($pesanan->pelanggan_id !== $user->id) {
+            return response()->json([
+                'message' => 'Struk ini bukan milik anda',
+            ], 403);
+        }
 
         return response()->json([
             'pesanan' => $pesanan,

@@ -26,9 +26,9 @@
         <div class="grid grid-cols-3 gap-4">
             @foreach ($menus as $menu)
                 <div class="kartu-menu bg-white rounded-2xl shadow p-4"
-                    data-nama="{{ $menu->nama_menu }}" data-kategori="{{ $menu->kategori }}">
+                    data-nama="{{ $menu->nama_menu }}" data-kategori="{{ $menu->kategori->nama_kategori }}">
                     <h3 class="font-bold">{{ $menu->nama_menu }}</h3>
-                    <p class="text-xs text-neutral-500">{{ $menu->kategori ?? null}}</p>
+                    <p class="text-xs text-neutral-500">{{ $menu->kategori->nama_kategori}}</p>
                     <p class="text-xl font-bold my-3">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
 
                     <button
