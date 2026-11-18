@@ -7,6 +7,8 @@ import {
 import Home from "../pages/Home";
 import { Route } from "react-router";
 import Keranjang from "../pages/Keranjang";
+import Riwayat from "../pages/Riwayat";
+import Struk from "../pages/Struk";
 
 function Tabs() {
   return (
@@ -14,7 +16,8 @@ function Tabs() {
       <IonRouterOutlet>
         <Route path="/home" element={<Home />} />
         <Route path="/keranjang" element={<Keranjang/>}/>
-        <Route path="/riwayat" />
+        <Route path="/riwayat" element={<Riwayat/>}/>
+        <Route path="/struk/:kode" element={<Struk/>}/>
       </IonRouterOutlet>
 
       <IonTabBar slot="bottom">
@@ -30,7 +33,7 @@ function Tabs() {
 
         <IonTabButton tab="riwayat" href="/riwayat">
           <IonIcon icon={timeOutline} />
-          <IonLabel>riwayat</IonLabel>
+          <IonLabel>Riwayat</IonLabel>
         </IonTabButton>
       </IonTabBar>
     </IonTabs>
