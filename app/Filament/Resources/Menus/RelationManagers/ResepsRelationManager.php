@@ -20,19 +20,6 @@ class ResepsRelationManager extends RelationManager
 {
     protected static string $relationship = 'reseps';
 
-    public function form(Schema $schema): Schema
-    {
-        return $schema
-            ->components([
-                TextInput::make('bahan_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('takaran')
-                    ->required()
-                    ->numeric(),
-            ]);
-    }
-
     public function table(Table $table): Table
     {
         return $table
@@ -45,6 +32,10 @@ class ResepsRelationManager extends RelationManager
                     ->sortable(),
                 TextColumn::make('bahan.satuan_dasar')
                     ->searchable(),
+                TextColumn::make('bahan.harga')
+                    ->sortable()
+                    ->label('Harga satuan')
+                    ->money('IDR'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

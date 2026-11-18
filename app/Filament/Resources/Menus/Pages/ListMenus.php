@@ -17,10 +17,8 @@ class ListMenus extends ListRecords
     {
         return [
             CreateAction::make(),
-            ImportAction::make('import_menu')
+            ImportAction::make()
                 ->importer(MenuImporter::class),
-            ImportAction::make('import_resep')
-                ->importer(ResepImporter::class)
         ];
     }
 }
