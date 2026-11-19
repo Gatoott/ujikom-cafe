@@ -12,7 +12,6 @@ class ViewResep extends ViewRecord
 {
     protected static string $resource = ResepResource::class;
 
-    #[Override]
     public function getTitle(): string|Htmlable
     {
         return "Lihat Resep". $this->record->nama_menu;

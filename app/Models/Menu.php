@@ -31,4 +31,13 @@ class Menu extends Model
     {
         return $this->harga - $this->hpp;
     }
+
+    protected static function booted(): void
+    {
+        static::creating(function ($menu) {
+            $nomor = Menu::max('id') + 1;
+
+            $menu->kode_menu = 'MNU-' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
+        });
+    }
 }

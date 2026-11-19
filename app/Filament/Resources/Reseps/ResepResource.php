@@ -29,8 +29,7 @@ class ResepResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()
-            ->whereHas('reseps');
+        return parent::getEloquentQuery()->whereHas('reseps');
     }
 
     protected static ?string $pluralLabel = 'Resep';

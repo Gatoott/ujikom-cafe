@@ -86,6 +86,8 @@ class BuatPesanan
             }
 
             if ($stok_kurang) {
+                app(UpdateStatusTersedia::class)->update_status_tersedia();
+                
                 throw ValidationException::withMessages([
                     'stok' => $stok_kurang,
                 ]);

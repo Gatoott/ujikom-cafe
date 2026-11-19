@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\BahanBaku;
+use App\Services\UpdateStatusTersedia;
 use Illuminate\Database\Seeder;
 
 class StokDemoSeeder extends Seeder
@@ -36,6 +37,8 @@ class StokDemoSeeder extends Seeder
                     'satuan_dasar' => $satuan,
                 ]);
         }
+
+        app(UpdateStatusTersedia::class)->update_status_tersedia();
 
         fclose($file);
     }

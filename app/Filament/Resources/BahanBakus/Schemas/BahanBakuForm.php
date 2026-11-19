@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\BahanBakus\Schemas;
 
+use App\Models\BahanBaku;
+use Closure;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -15,6 +17,24 @@ class BahanBakuForm
         return $schema
             ->components([
                 TextInput::make('nama_bahan')
+                    ->rules([
+                        fn ($record) => function ($attribute, $value, $fail) use ($record) {
+                            $nama = mb_strtolower(trim($value));
+
+                            $query = BahanBaku::whereRaw(
+                                'LOWER(TRIM(nama_bahan)) = ?',
+                                [$nama]
+                            );
+
+                            if ($record) {
+                                $query->where('id', '!=', $record->id);
+                            }
+
+                            if ($query->exists()) {
+                                $fail('Nama bahan ini sudah ada.');
+                            }
+                        },
+                    ])
                     ->required(),
                 TextInput::make('harga')
                     ->prefix('Rp')

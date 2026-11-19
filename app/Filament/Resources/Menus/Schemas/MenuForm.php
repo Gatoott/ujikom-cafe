@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Menus\Schemas;
 
 use App\Models\BahanBaku;
+use App\Models\Menu;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
@@ -22,6 +23,21 @@ class MenuForm
                     ->columnSpanFull()
                     ->image(),
                 TextInput::make('nama_menu')
+                    ->rules([
+                        fn ($record) => function ($attribute, $value, $fail) use ($record) {
+                            $nama_menu = mb_strtolower(trim($value));
+
+                            $query = Menu::whereRaw('LOWER(TRIM(nama_menu)) = ?', [$nama_menu]);
+
+                            if ($record) {
+                                $query->where('id', '!=', $record->id);
+                            }
+
+                            if ($query->exists()) {
+                                $fail('Nama menu ini sudah ada.');
+                            }
+                        },
+                    ])
                     ->required(),
                 TextInput::make('kategori')
                     ->default(null),

@@ -56,9 +56,9 @@ class ResepImporter extends Importer
 
         if (!$bahan) {
             foreach ($daftar_bahan as $bahan_baku) {
-                $namaDatabase = mb_strtolower(trim($bahan_baku->nama_bahan));
+                $bahan_db_low = mb_strtolower(trim($bahan_baku->nama_bahan));
 
-                if (levenshtein($nama_bahan_csv, $namaDatabase) <= 1) {
+                if (levenshtein($nama_bahan_csv, $bahan_db_low) <= 1) {
                     $bahan = $bahan_baku;
                     break;
                 }
