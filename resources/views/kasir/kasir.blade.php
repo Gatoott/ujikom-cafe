@@ -10,6 +10,8 @@
 <body class="flex h-screen bg-neutral-100">
 
     <x-sidebar/>
+
+    <x-notif/>
     
     <main class="flex-1 p-8 overflow-y-auto">
         <h2 class="text-2xl font-bold mb-6">Pemesanan Menu</h2>

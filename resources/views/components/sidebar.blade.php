@@ -11,7 +11,7 @@
     </nav>
 
     <div class="mt-auto flex flex-col gap-3 w-full">
-        <button type="button" class="w-full bg-neutral-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Ganti Password</button>
+        <button type="button" onclick="bukaModalPassword()" class="w-full bg-neutral-600 py-3 rounded-xl text-sm font-semibold cursor-pointer">Ganti Password</button>
 
         <form action="/logout" method="post" class="w-full" onsubmit="return konfirmasi(event, 'Yakin ingin logout?', 'Kamu akan kelaur dari akun ini', 'warning')">
             @csrf
@@ -19,3 +19,6 @@
         </form>
     </div>
 </aside>
+ 
+<x-ganti-password/>
+

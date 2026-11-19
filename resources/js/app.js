@@ -2,6 +2,8 @@ import Swal from 'sweetalert2'
 
 window.Swal = Swal;
 
+
+
 window.tampilNotif = function(pesan, sukses) {
     Swal.fire({
         title: sukses ? 'Berhasil!' : 'Gagal!',
@@ -30,4 +32,16 @@ window.konfirmasi = function(event, judul, pesan, icon) {
             form.submit();
         }
     });
+}
+
+const notif = document.getElementById('notif');
+
+if (notif) {
+    if (notif.dataset.success) {
+        window.tampilNotif(notif.dataset.success, true);
+    }
+
+    if (notif.dataset.error) {
+        window.tampilNotif(notif.dataset.error, false);
+    }
 }
