@@ -44,6 +44,19 @@ class UserController
         return back()->with('success', 'Berhasil ganti password. Password baru: '. $pasword_baru);
     }
 
+    public function ganti_pw_kasir(Request $request) {
+        $validated = $request->validateWithBag('gantiPassword', [
+            'password_lama' => 'required|current_password',
+            'password_baru' => 'required|confirmed',
+        ]);
+
+        Auth::user()->update([
+            'password' => Hash::make($validated['password_baru'])
+        ]);
+
+        return back()->with('success', 'Berhasil ganti password');
+    }
+
     public function logout_kasir(Request $request)
     {
         Auth::logout();
