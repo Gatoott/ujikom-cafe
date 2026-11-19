@@ -20,7 +20,7 @@ function Header({title, color, size}: any) {
         navigate('/login')
     }
     return(
-        <IonHeader>
+        <IonHeader className="sticky top-0 z-50">
             <IonToolbar>
                 <div className="flex px-4">
                     <IonTitle className={`font-bold text-${size} text-${color}`}>{title}</IonTitle>

@@ -13,8 +13,8 @@ function Keranjang() {
   const navigate = useNavigate();
   const { keranjang, ubahQty, kosongkan } = useCart();
 
-  const [noMeja, setNoMeja] = useState(1);
-  const [metode, setMetode] = useState<"qris" | "tunai">("qris");
+  const [noMeja, setNoMeja] = useState<number>();
+  const [metode, setMetode] = useState<"qris" | "tunai">();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -56,7 +56,7 @@ function Keranjang() {
       }
 
       kosongkan();
-      navigate("/riwayat");
+      navigate(`/struk/${result.data.kode_pesanan}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
@@ -100,6 +100,7 @@ function Keranjang() {
               <div>
                 <p className="mt-5 mb-2 text-xs font-bold">NOMOR MEJA</p>
                 <select value={noMeja} onChange={(e) => setNoMeja(Number(e.target.value))} className="w-full bg-white rounded-xl shadow p-3 font-bold">
+                  <option selected value="" disabled>Pilih nomor meja</option>
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
                     <option key={i} value={i}>
                       Meja {i}
@@ -138,7 +139,6 @@ function Keranjang() {
                         <p className="text-xs text-gray-600">Bayar langsung dengan uang pas ke kasir</p>
                     </div>
                 </label>
-                {error && <p className="text-red-500 text-sm mt-3">{error}</p>}
               </div>
             )}
           </div>
@@ -161,6 +161,8 @@ function Keranjang() {
               <span className="font-bold">TOTAL AKHIR</span>
               <span className="font-bold text-lg">{rupiah(totalAkhir)}</span>
             </div>
+                {error && <p className="text-red-500 text-sm">{error}</p>}
+
             <button onClick={buatPesanan} disabled={loading} className="w-full p-3 font-bold rounded-xl bg-primary disabled:opacity-50">
                 {loading ? "Memproses..." : "Buat Pesanan & Bayar"}
                 </button>

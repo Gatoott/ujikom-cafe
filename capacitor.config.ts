@@ -2,8 +2,12 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.ionic.starter',
-  appName: 'mobile-ionic',
-  webDir: 'dist'
+  appName: 'Cafe Senja',
+  webDir: 'dist',
+
+  server: {
+    androidScheme: 'http',
+  },
 };
 
 export default config;

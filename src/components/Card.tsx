@@ -8,7 +8,7 @@ function Card({ nama, harga, habis, onTambah }: any) {
 
         <p className="text-lg font-extrabold mt-1">{'Rp ' + harga.toLocaleString('id-ID')}</p>
 
-        <button onClick={onTambah} disabled={habis} className="bg-primary w-full p-2.5 text-center rounded-lg mt-3 font-bold text-black transition-all duration-200 active:scale-95">
+        <button onClick={onTambah} disabled={habis} className={`${habis ? 'bg-gray-200' : 'bg-primary'} w-full p-2.5 text-center rounded-lg mt-3 font-bold text-black transition-all duration-200 active:scale-95`}>
           {habis ? "Habis" : "+ Tambah"}
         </button>
       </div>
