@@ -44,8 +44,12 @@ function Login () {
                 throw new Error(pesan || "Terjadi kesalahan");
             }
 
+            const isSementara = Number(result.data.user.is_password_sementara) === 1;
+
             localStorage.setItem("token", result.data.token);
-            navigate("/home");
+            localStorage.setItem("is_password_sementara", String(isSementara));
+
+            navigate(isSementara ? "/ganti-password" : "/home", { replace: true });
         } catch (err) {
             setError(err instanceof Error ? err.message : "Terjadi kesalahan");
         } finally {
@@ -55,7 +59,7 @@ function Login () {
 
     return (
         <div className="min-h-screen w-full justify-center bg-putih-dikit text-black">
-            <HeaderAuth/>
+            <HeaderAuth desk={mode === 'masuk' ? 'Masuk Sebagai Pelanggan' : 'Daftar Sebagai Pelanggan'}/>
             <div className="p-4">
                 <Nav mode={mode} setMode={setMode}/>
                 <CardLogin mode={mode} setNoHp={setNoHp} setPassword={setPassword} setKonfirmasi={setKonfirmasi} loginRegis={loginRegis} error={error} loading={loading}/>

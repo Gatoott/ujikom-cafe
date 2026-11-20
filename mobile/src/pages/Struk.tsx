@@ -104,10 +104,6 @@ function Struk() {
     ? warnaStatus[pesanan.status] ?? { teks: "text-gray-500", label: pesanan.status }
     : null;
 
-  const layananPb1 = pesanan
-    ? Number(pesanan.biaya_service) + Number(pesanan.pajak)
-    : 0;
-
   return (
     <IonPage>
       <IonContent>
@@ -121,15 +117,22 @@ function Struk() {
 
             {pesanan && status && (
               <>
-                {/* KODE PESANAN */}
-                <div className="bg-second rounded-xl shadow p-5 text-center text-white">
-                  <p className="text-xs font-bold">KODE PESANAN ANDA</p>
-                  <p className="text-primary text-4xl font-bold mt-2">
-                    #{pesanan.kode_pesanan}
+               <div className="bg-second rounded-2xl shadow-lg p-6 text-center text-white">
+                  <p className="text-xs font-bold tracking-widest text-white/70">
+                      KODE PESANAN ANDA
                   </p>
-                </div>
 
-                {/* DETAIL */}
+                  <p className="text-primary text-4xl font-extrabold tracking-wider mt-3">
+                      #{pesanan.kode_pesanan}
+                  </p>
+
+                  <div className="border-t border-white/20 my-5"></div>
+
+                  <p className="text-sm font-medium">
+                      Tunjukkan kode pesanan ini kepada kasir untuk melakukan pembayaran.
+                  </p>
+              </div>
+
                 <div className="bg-white rounded-xl shadow p-4 mt-4">
                   <p className={`font-bold text-sm ${status.teks}`}>
                     Status: {status.label}
@@ -142,11 +145,17 @@ function Struk() {
 
                   <div className="border-t mt-3 pt-3">
                     {pesanan.details.map((item) => (
-                      <div key={item.id} className="flex justify-between text-sm mb-1">
-                        <span>
-                          {item.jumlah}x {item.menu.nama_menu}
-                        </span>
-                        <span>{rupiah(Number(item.subtotal))}</span>
+                      <div key={item.id} className="flex justify-between items-start mb-3 last:mb-0">
+                        <div>
+                          <p className="text-sm font-bold">
+                            {item.menu?.nama_menu ?? `Menu #${item.menu_id}`}
+                          </p>
+                          <p className="text-xs text-gray-600 mt-0.5">
+                            {item.jumlah} x {rupiah(Number(item.harga_satuan))}
+                          </p>
+                        </div>
+
+                        <span className="text-sm font-bold">{rupiah(Number(item.subtotal))}</span>
                       </div>
                     ))}
                   </div>
@@ -157,8 +166,12 @@ function Struk() {
                       <span>{rupiah(Number(pesanan.subtotal))}</span>
                     </div>
                     <div className="flex justify-between mt-1">
-                      <span className="text-gray-600">Layanan (5%) + PB1 (10%)</span>
-                      <span>{rupiah(layananPb1)}</span>
+                      <span className="text-gray-600">Biaya Service (5%)</span>
+                      <span>{rupiah(Number(pesanan.biaya_service))}</span>
+                    </div>
+                    <div className="flex justify-between mt-1">
+                      <span className="text-gray-600">Pajak (10%)</span>
+                      <span>{rupiah(Number(pesanan.pajak))}</span>
                     </div>
                   </div>
 

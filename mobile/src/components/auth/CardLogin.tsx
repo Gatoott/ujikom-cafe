@@ -4,14 +4,14 @@ function CardLogin ({mode, setNoHp, setPassword, setKonfirmasi, loginRegis, erro
         <div className="p-4 bg-white rounded mt-3 shadow">
             
             <p>Nomor Whatsapp/HP</p>
-            <input type="text" className="w-full border-2 p-2" required onChange={(e) => setNoHp(e.target.value)}/>
+            <input type="tel" placeholder="089123456789" className="w-full border-2 p-2" required onChange={(e) => setNoHp(e.target.value)}/>
 
             <p className="mt-3">Password</p>
-            <input type="password" className="w-full border-2 p-2" required onChange={(e) => setPassword(e.target.value)}/>
+            <input type="password" placeholder="Masukan password anda" className="w-full border-2 p-2" required onChange={(e) => setPassword(e.target.value)}/>
 
             <div className={`${mode === "daftar" ? "" : "hidden"}`} id="">
                 <p className="mt-3">Konfirmasi Password</p>
-                <input type="password" className="w-full border-2 p-2" onChange={(e) => setKonfirmasi(e.target.value)}/>
+                <input type="password" placeholder="Konfirmasi password anda" className="w-full border-2 p-2" onChange={(e) => setKonfirmasi(e.target.value)}/>
             </div>
 
             {error && (

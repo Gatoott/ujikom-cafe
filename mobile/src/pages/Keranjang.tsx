@@ -19,8 +19,9 @@ function Keranjang() {
   const [error, setError] = useState("");
 
   const subtotal = keranjang.reduce((t, item) => t + item.harga * item.qty, 0);
-  const biaya = subtotal * 0.15; 
-  const totalAkhir = subtotal + biaya;
+  const layanan = subtotal * 0.05; 
+  const pajak = subtotal * 0.10; 
+  const totalAkhir = subtotal + layanan + pajak;
 
   async function buatPesanan() {
     setError("");
@@ -70,7 +71,7 @@ function Keranjang() {
         <div className="min-h-screen w-full bg-putih-dikit text-black">
           <Header title="Keranjang & Checkout" size="lg" color="white" />
 
-          <div className="p-4 pb-28">
+          <div className="p-4 pb-78">
             {keranjang.length === 0 && (
               <p className="text-center text-gray-500 mt-10">
                 Keranjang masih kosong
@@ -121,7 +122,7 @@ function Keranjang() {
                     />
                     <div>
                         <p className="font-bold text-sm">QRIS</p>
-                        <p className="text-xs text-gray-600">Scan kode QRIS yang tersedia di meja kasir </p>
+                        <p className="text-xs text-gray-600">Scan kode QRIS yang tersedia di kasir </p>
                     </div>
                 </label>
 
@@ -136,7 +137,7 @@ function Keranjang() {
                     />
                     <div>
                         <p className="font-bold text-sm">Tunai / Cash di Kasir</p>
-                        <p className="text-xs text-gray-600">Bayar langsung dengan uang pas ke kasir</p>
+                        <p className="text-xs text-gray-600">Pembayaran tunai langsung di kasir</p>
                     </div>
                 </label>
               </div>
@@ -152,8 +153,12 @@ function Keranjang() {
                     <span>{rupiah(subtotal)}</span>
                 </div>
                 <div className="flex justify-between mt-1">
-                    <span className="text-gray-600">Layanan (5%) + PB1 (10%)</span>
-                    <span>{rupiah(biaya)}</span>
+                    <span className="text-gray-600">Layanan (5%)</span>
+                    <span>{rupiah(layanan)}</span>
+                </div>
+                <div className="flex justify-between mt-1">
+                    <span className="text-gray-600">Pajak (10%)</span>
+                    <span>{rupiah(pajak)}</span>
                 </div>
             </div>
 

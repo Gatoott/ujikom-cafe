@@ -20,6 +20,10 @@ class MenuInfolist
                     ->placeholder('-'),
                 TextEntry::make('harga')
                     ->money("IDR"),
+                TextEntry::make('hpp')
+                    ->money("IDR"),
+                TextEntry::make('margin')
+                    ->money("IDR"),
                 IconEntry::make('is_aktif')
                     ->label('Menu Aktif')
                     ->boolean(),

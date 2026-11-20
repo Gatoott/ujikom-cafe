@@ -25,11 +25,6 @@ type ResponseMenu = {
 };
 
 function Home() {
-  const token = localStorage.getItem("token")
-  const navigate = useNavigate()
-  if(!token) {
-    navigate('/login')
-  }
   const [daftarMenu, setMenu] = useState<Menu[]>([]);
   const [kategoriAktif, setKategoriAktif] = useState('Semua');
 

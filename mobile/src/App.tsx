@@ -36,6 +36,8 @@ import './tailwind.css';
 import Tabs from './components/Tabs';
 import { CartProvider } from './Contexts/CartContext';
 import Login from './pages/Auth/Login';
+import GantiPassword from './pages/Auth/GantiPassword';
+import ProtectedRoute from './components/ProtectedRoute';
 
 setupIonicReact();
 
@@ -44,9 +46,18 @@ const App: React.FC = () => (
     <IonApp>
       <IonReactRouter>
         <IonRouterOutlet>
-          <Route path="/login" element={<Login />} />\
-          <Route path="/*" element={<Tabs />} />
-          <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login />} />
+
+            <Route path="/ganti-password" element={<GantiPassword />} />
+
+            <Route
+                path="/*"
+                element={
+                    <ProtectedRoute>
+                        <Tabs />
+                    </ProtectedRoute>
+                }
+            />
         </IonRouterOutlet>
       </IonReactRouter>
     </IonApp>
