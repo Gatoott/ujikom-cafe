@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { IonPage, IonContent } from "@ionic/react";
+import { IonPage, IonContent, useIonViewWillEnter } from "@ionic/react";
 import { useNavigate, useParams } from "react-router";
 import Header from "../components/Header";
 
@@ -22,6 +22,7 @@ type Pesanan = {
   status: string;
   created_at: string;
   subtotal: string;
+  diskon: string;
   biaya_service: string;
   pajak: string;
   total_akhir: string;
@@ -39,24 +40,28 @@ function rupiah(angka: number) {
 }
 
 function formatTanggal(tanggal: string) {
-  const d = new Date(tanggal);
+  const tgl = new Date(tanggal);
   const sekarang = new Date();
 
-  const jam = d
-    .toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false })
+  const jam = tgl
+    .toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    })
     .replace(".", ":");
 
-  if (d.toDateString() === sekarang.toDateString()) {
+  if (tgl.toDateString() === sekarang.toDateString()) {
     return `Hari ini, ${jam} WIB`;
   }
 
-  const tgl = d.toLocaleDateString("id-ID", {
+  const tanggalFormat = tgl.toLocaleDateString("id-ID", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   });
 
-  return `${tgl}, ${jam} WIB`;
+  return `${tanggalFormat}, ${jam} WIB`;
 }
 
 function Struk() {
@@ -68,7 +73,7 @@ function Struk() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  useIonViewWillEnter(() => {
     async function getStruk() {
       setLoading(true);
       setError("");
@@ -98,7 +103,7 @@ function Struk() {
     }
 
     getStruk();
-  }, []);
+  });
 
   const status = pesanan
     ? warnaStatus[pesanan.status] ?? { teks: "text-gray-500", label: pesanan.status }
@@ -165,6 +170,22 @@ function Struk() {
                       <span className="text-gray-600">Subtotal</span>
                       <span>{rupiah(Number(pesanan.subtotal))}</span>
                     </div>
+                    {Number(pesanan.diskon) > 0 && (
+                      <>
+                        <div className="flex justify-between mt-1 text-green-600">
+                          <span>Diskon Happy Hour (20%)</span>
+                          <span>- {rupiah(Number(pesanan.diskon))}</span>
+                        </div>
+
+                        <div className="flex justify-between mt-1">
+                          <span className="text-gray-600">Subtotal Setelah Diskon</span>
+                          <span>
+                            {rupiah(Number(pesanan.subtotal) - Number(pesanan.diskon))}
+                          </span>
+                        </div>
+                      </>
+                    )}
+
                     <div className="flex justify-between mt-1">
                       <span className="text-gray-600">Biaya Service (5%)</span>
                       <span>{rupiah(Number(pesanan.biaya_service))}</span>

@@ -4,6 +4,7 @@ export type ItemKeranjang = {
   id: number;
   nama: string;
   harga: number;
+  kategori: string;
   qty: number;
 };
 

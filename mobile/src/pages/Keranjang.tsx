@@ -19,9 +19,24 @@ function Keranjang() {
   const [error, setError] = useState("");
 
   const subtotal = keranjang.reduce((t, item) => t + item.harga * item.qty, 0);
-  const layanan = subtotal * 0.05; 
-  const pajak = subtotal * 0.10; 
-  const totalAkhir = subtotal + layanan + pajak;
+
+  const jam = new Date().getHours();
+  const happyHour = jam >= 14 && jam < 16;
+
+  const diskon = happyHour
+    ? keranjang.reduce((t, item) => {
+        if (item.kategori === "Minuman") {
+          return t + item.harga * item.qty * 0.20;
+        }
+
+        return t;
+      }, 0)
+    : 0;
+
+  const subtotalDiskon = subtotal - diskon;
+  const layanan = subtotalDiskon * 0.05;
+  const pajak = (subtotalDiskon + layanan) * 0.10;
+  const totalAkhir = subtotalDiskon + layanan + pajak;
 
   async function buatPesanan() {
     setError("");
@@ -152,6 +167,19 @@ function Keranjang() {
                     <span className="text-gray-600">Subtotal</span>
                     <span>{rupiah(subtotal)}</span>
                 </div>
+                {diskon > 0 && (
+                  <>
+                    <div className="flex justify-between mt-1 text-green-600">
+                      <span>Diskon Happy Hour (20%)</span>
+                      <span>- {rupiah(diskon)}</span>
+                    </div>
+
+                    <div className="flex justify-between mt-1">
+                      <span className="text-gray-600">Subtotal Setelah Diskon</span>
+                      <span>{rupiah(subtotalDiskon)}</span>
+                    </div>
+                  </>
+                )}
                 <div className="flex justify-between mt-1">
                     <span className="text-gray-600">Layanan (5%)</span>
                     <span>{rupiah(layanan)}</span>

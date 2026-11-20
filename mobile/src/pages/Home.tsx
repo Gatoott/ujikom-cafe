@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { IonPage, IonContent } from '@ionic/react';
+import { IonPage, IonContent, useIonViewWillEnter } from '@ionic/react';
 import Card from '../components/Card';
 import Header from '../components/Header';
 import Kategori from '../components/Kategori';
@@ -48,9 +48,9 @@ function Home() {
     }
   };
 
-  useEffect(() => {
+  useIonViewWillEnter(() => {
     getBarang();
-  }, []);
+  });
 
   const menuTampil = kategoriAktif === 'Semua' ? daftarMenu : daftarMenu.filter((menu) => menu.kategori?.nama_kategori === kategoriAktif);
 
@@ -60,11 +60,30 @@ function Home() {
   );
 
   const totalHarga = keranjang.reduce(
-    (total, item) => total + item.harga * item.qty,
-    0
-  );
+  (total, item) => total + item.harga * item.qty,
+  0
+);
 
-  const total = totalHarga + (0.15 * totalHarga);
+  const sekarang = new Date();
+  const jam = sekarang.getHours();
+
+  const happyHour = jam >= 14 && jam < 16;
+
+  const diskon = happyHour
+    ? keranjang.reduce((total, item) => {
+        if (item.kategori === 'Minuman') {
+          return total + (item.harga * item.qty * 0.20);
+        }
+
+        return total;
+      }, 0)
+    : 0;
+
+  const subtotalDiskon = totalHarga - diskon;
+  const service = subtotalDiskon * 0.05;
+  const pajak = (subtotalDiskon + service) * 0.10;
+
+  const total = subtotalDiskon + service + pajak;
 
   return (
     <IonPage>
@@ -88,6 +107,7 @@ function Home() {
                   id: menu.id,
                   nama: menu.nama_menu,
                   harga: Number(menu.harga),
+                  kategori: menu.kategori.nama_kategori,
                   qty: 1,
                 })}
               />

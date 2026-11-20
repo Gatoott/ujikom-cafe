@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
             'password' => Hash::make('kasir'),
         ],);
         User::create([
-            'no_hp' => '',
+            'no_hp' => '0123456789',
             'role' => 'pelanggan',
             'password' => Hash::make('pelanggan'),
         ],);
