@@ -14,10 +14,12 @@ class BahanBaku extends Model
 
     protected static function booted(): void
     {
-        static::creating(function ($menu) {
-            $nomor = BahanBaku::max('id') + 1;
+        static::creating(function ($bahan) {
+            if (!$bahan->kode_bahan) {
+                $nomor = BahanBaku::max('id') + 1;
 
-            $menu->kode_menu = 'BHN-' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
+                $bahan->kode_bahan = 'BHN-' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
+            }
         });
     }
 }

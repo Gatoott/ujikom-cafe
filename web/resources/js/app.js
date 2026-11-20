@@ -2,12 +2,10 @@ import Swal from 'sweetalert2'
 
 window.Swal = Swal;
 
-
-
 window.tampilNotif = function(pesan, sukses) {
     Swal.fire({
         title: sukses ? 'Berhasil!' : 'Gagal!',
-        text: pesan,
+        html: pesan,
         icon: sukses ? 'success' : 'error',
         color: '#000000',
         confirmButtonText: 'Oke',

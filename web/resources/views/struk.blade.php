@@ -23,9 +23,15 @@
             <div class="border-b my-3"></div>
 
             @foreach ($pesanan->details as $detail)
-                <div class="flex justify-between text-sm mb-3">
-                    <span>{{ $detail->jumlah }}x {{ $detail->menu->nama_menu }}</span>
-                    <span>Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</span>
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-sm font-bold">{{ $detail->menu->nama_menu }}</p>
+                        <p class="text-xs text-gray-600 mt-0.5">
+                            {{ $detail->jumlah }} x Rp {{ number_format($detail->harga_satuan, 0, ',', '.') }}
+                        </p>
+                    </div>
+
+                    <span class="text-sm font-bold">Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</span>
                 </div>
             @endforeach
 

@@ -11,7 +11,7 @@ class UserApiController
 {
     public function register(Request $request) {
         $validated = $request->validate([
-            'no_hp'    => 'required|string|min:10|max:15|unique:users,no_hp',
+            'no_hp'    => 'required|regex:/^08[0-9]{8,13}$/|min:10|max:15|unique:users,no_hp',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -60,7 +60,7 @@ class UserApiController
     
     public function update(Request $request) {
         $validated = $request->validate([
-            'password' => 'required|confirmed',
+            'password' => 'required|string|min:8|confirmed', 
         ]);
 
         $user = $request->user();

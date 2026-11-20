@@ -8,11 +8,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [UserApiController::class, 'login']);
 Route::post('/register', [UserApiController::class, 'register']);
-Route::post('/logour', [UserApiController::class, 'logour']);
+Route::post('/logout', [UserApiController::class, 'logour']);
 Route::get('/menu', [MenuContoller::class, 'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout_pelanggan']);
+    Route::post('/ganti-pw', [UserApiController::class, 'update']);
 
     Route::post('/pesanan', [PesananController::class, 'store']);
     Route::get('/riwayat', [PesananController::class, 'riwayat']);

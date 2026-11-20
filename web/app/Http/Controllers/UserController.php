@@ -34,14 +34,19 @@ class UserController
             abort(403);
         }
 
-        $pasword_baru = 'cafe-'. Str::random(4);
+        $pasword_baru = Str::upper('cafe-'. Str::random(4));
 
         $user->update([
             'password' => Hash::make($pasword_baru),
             'is_password_sementara' => true,
         ]);
 
-        return back()->with('success', 'Berhasil ganti password. Password baru: '. $pasword_baru);
+        return back()->with(
+            'success',
+            'Berhasil ganti password.<br><br>
+            Password baru:<br>
+            <strong style="font-size: 28px;">'. $pasword_baru .'</strong>'
+        );
     }
 
     public function ganti_pw_kasir(Request $request) {

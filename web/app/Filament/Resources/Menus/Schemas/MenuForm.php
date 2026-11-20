@@ -39,8 +39,8 @@ class MenuForm
                         },
                     ])
                     ->required(),
-                TextInput::make('kategori')
-                    ->default(null),
+                Select::make('kategori')
+                    ->relationship('kategori', 'nama_kategori'),
                 TextInput::make('harga')
                     ->required()
                     ->numeric(),

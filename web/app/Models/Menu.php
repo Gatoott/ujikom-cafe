@@ -35,9 +35,11 @@ class Menu extends Model
     protected static function booted(): void
     {
         static::creating(function ($menu) {
-            $nomor = Menu::max('id') + 1;
-
-            $menu->kode_menu = 'MNU-' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
+            if(!$menu->kode_menu) {
+                $nomor = Menu::max('id') + 1;
+                
+                $menu->kode_menu = 'MNU-' . str_pad($nomor, 3, '0', STR_PAD_LEFT);
+            }
         });
     }
 }
