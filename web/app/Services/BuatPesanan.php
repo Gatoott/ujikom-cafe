@@ -30,6 +30,10 @@ class BuatPesanan
             $kebutuhan_bahan = [];
             $detail = [];
             $subtotal = 0;
+            $diskon = 0;
+
+            $jam = now()->format('H:i:s');
+            $promo_aktif = $jam >= '14:00:00' && $jam < '16:00:00';
 
             foreach ($items as $item) {
                 $menu = Menu::with('reseps')->find($item['menu_id']);
@@ -56,6 +60,10 @@ class BuatPesanan
 
                 $harga = (float) $menu->harga;
                 $total = $harga * $jumlah;
+
+                if ($promo_aktif && $menu->kategori->nama_kategori === 'Minuman') {
+                    $diskon += $total * 0.20;
+                }
 
                 $subtotal += $total;
 
@@ -93,8 +101,10 @@ class BuatPesanan
                 ]);
             }
 
-            $biaya_service = round($subtotal * 0.05, 2);
-            $pajak = round(($subtotal + $biaya_service) * 0.10, 2);
+            $subtotal_diskon = $subtotal - $diskon;
+
+            $biaya_service = round($subtotal_diskon * 0.05, 2);
+            $pajak = round(($subtotal_diskon + $biaya_service) * 0.10, 2);
 
             do {
                 $kode_pesanan = 'KS-' . Str::upper(Str::random(4));
@@ -107,9 +117,10 @@ class BuatPesanan
                 'pelanggan_id' => $pelanggan_id,
                 'metode_bayar' => $metode_bayar,
                 'subtotal' => $subtotal,
+                'diskon' => $diskon,
                 'biaya_service' => $biaya_service,
                 'pajak' => $pajak,
-                'total_akhir' => $subtotal + $biaya_service + $pajak,
+                'total_akhir' => $subtotal_diskon + $biaya_service + $pajak,
                 'status' => 'baru',
             ]);
 

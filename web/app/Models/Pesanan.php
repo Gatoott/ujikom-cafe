@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['kode_pesanan', 'no_meja', 'kasir_id', 'pelanggan_id', 'metode_bayar', 'subtotal', 'pajak', 'biaya_service', 'pajak', 'total_akhir', 'status'])]
+#[Fillable(['kode_pesanan', 'no_meja', 'kasir_id', 'pelanggan_id', 'metode_bayar', 'subtotal', 'pajak', 'biaya_service', 'pajak', 'total_akhir', 'status', 'diskon'])]
 class Pesanan extends Model
 {
     public function details() {

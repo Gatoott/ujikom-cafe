@@ -42,6 +42,16 @@
                     <p>Subtotal</p>
                     <p>Rp {{ number_format($pesanan->subtotal, 0, ',', '.') }}</p>
                 </div>
+                @if ($pesanan->diskon > 0)
+                    <div class="flex justify-between mt-2">
+                        <p>Promo Happy Hour - Minuman (20%)</p>
+                        <p>- Rp {{ number_format($pesanan->diskon, 0, ',', '.') }}</p>
+                    </div>
+                    <div class="flex justify-between mt-2">
+                        <p>Subtotal Setelah Diskon</p>
+                        <p>Rp {{ number_format($pesanan->subtotal - $pesanan->diskon, 0, ',', '.') }}</p>
+                    </div>
+                @endif
                 <div class="flex justify-between mt-2">
                     <p>Layanan (5%)</p>
                     <p>Rp {{ number_format($pesanan->biaya_service, 0, ',', '.') }}</p>
