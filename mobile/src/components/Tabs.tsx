@@ -9,7 +9,6 @@ import { Route } from "react-router";
 import Keranjang from "../pages/Keranjang";
 import Riwayat from "../pages/Riwayat";
 import Struk from "../pages/Struk";
-import GantiPassword from "../pages/Auth/GantiPassword";
 
 function Tabs() {
   return (

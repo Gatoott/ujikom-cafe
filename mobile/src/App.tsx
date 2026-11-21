@@ -46,8 +46,12 @@ const App: React.FC = () => (
     <IonApp>
       <IonReactRouter>
         <IonRouterOutlet>
-            <Route path="/" element={<Navigate to="/home" replace />} />
-
+            <Route 
+                path="/" 
+                element={
+                    <Navigate to={localStorage.getItem('token') ? "/home" : "/login"} replace />
+                } 
+            />
             <Route path="/login" element={<Login />} />
 
             <Route path="/ganti-password" element={<GantiPassword />} />

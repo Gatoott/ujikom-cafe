@@ -18,8 +18,6 @@ class MenusTable
     {
         return $table
             ->columns([
-                ImageColumn::make('image')
-                    ->placeholder("-"),
                 TextColumn::make('nama_menu')
                     ->searchable(),
                 TextColumn::make('kategori.nama_kategori')
@@ -59,9 +57,9 @@ class MenusTable
                 //
             ])
             ->recordActions([
-                ViewAction::make(),
+                ViewAction::make()
+                    ->label('Lihat detail'),
                 EditAction::make(),
-                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

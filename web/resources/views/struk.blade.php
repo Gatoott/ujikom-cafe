@@ -20,6 +20,10 @@
                 Meja {{ $pesanan->no_meja }} • {{ $pesanan->created_at->format('d M Y, H:i') }} WIB
             </p>
 
+            <p class="mt-2 text-xs text-gray-600">
+                Metode Pembayaran: <span class="font-bold text-black">{{ strtoupper($pesanan->metode_bayar) }}</span>
+            </p>
+
             <div class="border-b my-3"></div>
 
             @foreach ($pesanan->details as $detail)

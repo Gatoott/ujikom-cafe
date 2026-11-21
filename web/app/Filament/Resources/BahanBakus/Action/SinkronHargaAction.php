@@ -63,7 +63,7 @@ class SinkronHargaAction
                                     ->prefix('Rp')
                                     ->disabled(),
                                 TextInput::make('harga_baru')
-                                    ->label('Harga Baru dari API')
+                                    ->label('Harga Baru dari Supplier')
                                     ->prefix('Rp')
                                     ->disabled(),
                             ])
@@ -86,7 +86,6 @@ class SinkronHargaAction
 
                                 TextInput::make('hpp_baru')
                                     ->label('HPP Baru')
-                                    // ->inputMode('decimal')
                                     ->prefix('Rp')
                                     ->disabled(),
 

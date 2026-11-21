@@ -32,6 +32,7 @@ class BahanBakusTable
                     ->sortable(),
                 TextColumn::make('tgl_update_harga')
                     ->label('Tanggal Update Harga')
+                    ->placeholder('-')
                     ->date()
                     ->sortable(),
                 TextColumn::make('created_at')

@@ -2,12 +2,12 @@ import { useState } from "react";
 import CardLogin from "../../components/auth/CardLogin";
 import HeaderAuth from "../../components/auth/HeaderAuth";
 import Nav from "../../components/auth/Nav";
-import { useNavigate } from "react-router";
+import { IonContent, IonPage, useIonRouter } from "@ionic/react";
 
 function Login () {
     const url = import.meta.env.VITE_API_URL
     const [mode, setMode] = useState<"masuk" | "daftar">("masuk")
-    const navigate = useNavigate()
+    const router = useIonRouter();
 
     const [noHp, setNoHp] = useState("");
     const [password, setPassword] = useState("");
@@ -49,7 +49,7 @@ function Login () {
             localStorage.setItem("token", result.data.token);
             localStorage.setItem("is_password_sementara", String(isSementara));
 
-            navigate(isSementara ? "/ganti-password" : "/home", { replace: true });
+            router.navigateRoot("/home");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Terjadi kesalahan");
         } finally {
@@ -58,13 +58,17 @@ function Login () {
     }
 
     return (
-        <div className="min-h-screen w-full justify-center bg-putih-dikit text-black">
-            <HeaderAuth desk={mode === 'masuk' ? 'Masuk Sebagai Pelanggan' : 'Daftar Sebagai Pelanggan'}/>
-            <div className="p-4">
-                <Nav mode={mode} setMode={setMode}/>
-                <CardLogin mode={mode} setNoHp={setNoHp} setPassword={setPassword} setKonfirmasi={setKonfirmasi} loginRegis={loginRegis} error={error} loading={loading}/>
-            </div>
-        </div>
+        <IonPage>
+            <IonContent>
+                <div className="min-h-screen w-full justify-center bg-putih-dikit text-black">
+                    <HeaderAuth desk={mode === 'masuk' ? 'Masuk Sebagai Pelanggan' : 'Daftar Sebagai Pelanggan'}/>
+                    <div className="p-4">
+                        <Nav mode={mode} setMode={setMode}/>
+                        <CardLogin mode={mode} setNoHp={setNoHp} setPassword={setPassword} setKonfirmasi={setKonfirmasi} loginRegis={loginRegis} error={error} loading={loading}/>
+                    </div>
+                </div>
+            </IonContent>
+        </IonPage>
     );
 };
 

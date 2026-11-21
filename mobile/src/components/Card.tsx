@@ -1,10 +1,11 @@
-function Card({ nama, harga, habis, onTambah }: any) {
+function Card({ nama, kategori, harga, habis, onTambah }: any) {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden font-bold">
       {/* <img src="" alt={nama} className="w-full aspect-square object-cover" /> */}
 
       <div className="p-3">
-        <p className="text-sm text-gray-800 line-clamp-2">{nama}</p>
+        <p className="text-lg text-gray-800 line-clamp-2">{nama}</p>
+        <p className="text-sm text-gray-500 line-clamp-2">{kategori}</p>
 
         <p className="text-lg font-extrabold mt-1">{'Rp ' + harga.toLocaleString('id-ID')}</p>
 

@@ -44,7 +44,7 @@
         </div>
     </main>
 
-    <form onsubmit="kirimPesanan(event)" class="w-80 bg-white p-6 flex flex-col shadow-lg">
+    <form onsubmit="kirimPesanan(event)" class="w-80 bg-white p-6 flex flex-col shadow-lg h-screen">
 
         <h2 class="text-xl font-bold mb-4">Keranjang</h2>
 

@@ -11,6 +11,8 @@ export type ItemKeranjang = {
 type CartContextType = {
   keranjang: ItemKeranjang[];
   tambah: (item: ItemKeranjang) => void;
+  ubahQty: (id: number, perubahan: number) => void;
+  kosongkan: () => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);

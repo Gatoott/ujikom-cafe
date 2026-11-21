@@ -101,6 +101,7 @@ function Home() {
               <Card
                 key={menu.id}
                 nama={menu.nama_menu}
+                kategori={menu.kategori.nama_kategori}
                 harga={Number(menu.harga)}
                 habis={menu.status === "habis"}
                 onTambah={() => tambah({

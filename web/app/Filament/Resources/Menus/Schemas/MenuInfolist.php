@@ -13,8 +13,6 @@ class MenuInfolist
     {
         return $schema
             ->components([
-                ImageEntry::make('image')
-                    ->placeholder('-'),
                 TextEntry::make('nama_menu'),
                 TextEntry::make('kategori.nama_kategori')
                     ->placeholder('-'),

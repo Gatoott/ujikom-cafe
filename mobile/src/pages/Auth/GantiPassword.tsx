@@ -4,10 +4,11 @@ import HeaderAuth from "../../components/auth/HeaderAuth"
 import Nav from "../../components/auth/Nav"
 import { Navigate, useNavigate } from "react-router"
 import CardGantiPw from "../../components/auth/CardGantiPw"
+import { useIonRouter } from "@ionic/react"
 
 function GantiPassword() {
     const url = import.meta.env.VITE_API_URL
-    const navigate = useNavigate()
+    const router = useIonRouter();
 
     const token = localStorage.getItem('token');
     const is_sementara = localStorage.getItem('is_password_sementara');
@@ -45,7 +46,7 @@ function GantiPassword() {
             }
 
             localStorage.setItem("is_password_sementara", "false");
-            navigate("/home", { replace: true });
+            router.navigateRoot("/home");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Terjadi kesalahan");
         } finally {
