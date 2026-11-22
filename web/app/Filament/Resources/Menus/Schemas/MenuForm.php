@@ -19,9 +19,6 @@ class MenuForm
     {
         return $schema
             ->components([
-                FileUpload::make('image')
-                    ->columnSpanFull()
-                    ->image(),
                 TextInput::make('nama_menu')
                     ->rules([
                         fn ($record) => function ($attribute, $value, $fail) use ($record) {
@@ -39,7 +36,7 @@ class MenuForm
                         },
                     ])
                     ->required(),
-                Select::make('kategori')
+                Select::make('kategori_id')
                     ->relationship('kategori', 'nama_kategori'),
                 TextInput::make('harga')
                     ->required()
@@ -56,8 +53,7 @@ class MenuForm
                     ->columnSpanFull()
                     ->relationship()
                     ->columns(2)
-                    ->addActionLabel('Tambah Barang')
-                    ->required()
+                    ->addActionLabel('Tambah Bahan Baku')
                     ->schema([
                         Select::make('bahan_id')
                             ->label('Bahan Baku')

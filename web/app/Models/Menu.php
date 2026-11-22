@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['image', 'nama_menu', 'kategori', 'harga', 'is_aktif', 'status'])]
+#[Fillable(['kode_menu', 'nama_menu', 'kategori_id', 'harga', 'is_aktif', 'status'])]
 class Menu extends Model
 {
     public function kategori() {

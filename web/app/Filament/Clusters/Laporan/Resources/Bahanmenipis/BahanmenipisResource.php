@@ -30,6 +30,18 @@ class BahanmenipisResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama_bahan';
 
+    public static function getNavigationBadge(): ?string
+    {
+        return (string) BahanBaku::query()
+            ->whereColumn('stok', '<=', 'batas_min')
+            ->count();
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'danger';
+    }
+
     public static function canCreate(): bool
     {
         return false;

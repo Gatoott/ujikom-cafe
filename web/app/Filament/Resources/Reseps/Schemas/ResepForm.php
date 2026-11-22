@@ -18,7 +18,7 @@ class ResepForm
             ->components([
                 Select::make('menu_id')
                 ->label('Pilih Menu')
-                ->options(Menu::pluck('nama_menu', 'id'))
+                ->options(Menu::doesntHave('reseps')->pluck('nama_menu', 'id'))
                 ->searchable()
                 ->visibleOn('create')
                 ->columnSpanFull()
