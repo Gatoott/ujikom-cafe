@@ -16,7 +16,11 @@ class UpdateStatusTersedia
         $menus = Menu::with('reseps')->get();
 
         foreach ($menus as $menu) {
-            $tersedia = $menu->reseps->isNotEmpty();
+            if ($menu->reseps->isEmpty()) {
+                continue;
+            }
+
+            $tersedia = true;
 
             foreach ($menu->reseps as $resep) {
                 $bahan = $bahans->get($resep->bahan_id);

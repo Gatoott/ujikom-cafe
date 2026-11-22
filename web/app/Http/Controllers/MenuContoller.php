@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class MenuContoller
 {
     public function index() {
-        $menus = Menu::with('kategori')->where('is_aktif', true)->get();
+        $menus = Menu::with('kategori')->where('is_aktif', true)->has('reseps')->get();
 
         return response()->json([
             'menu' => $menus,
