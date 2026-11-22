@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class BahanBakuResource extends Resource
 {
@@ -23,6 +24,11 @@ class BahanBakuResource extends Resource
     protected static ?string $recordTitleAttribute = 'nama_bahan';
 
     protected static ?string $pluralLabel = 'Bahan Baku';
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
 
     public static function form(Schema $schema): Schema
     {

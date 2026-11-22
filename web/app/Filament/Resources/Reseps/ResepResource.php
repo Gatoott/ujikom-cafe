@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class ResepResource extends Resource
 {
@@ -30,6 +31,11 @@ class ResepResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()->whereHas('reseps');
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
     }
 
     protected static ?string $pluralLabel = 'Resep';

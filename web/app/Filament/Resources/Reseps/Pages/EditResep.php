@@ -15,7 +15,6 @@ class EditResep extends EditRecord
 {
     protected static string $resource = ResepResource::class;
 
-    #[Override]
     public function getTitle(): string|Htmlable
     {
         return "Ubah Resep ". $this->record->nama_menu;
@@ -59,7 +58,6 @@ class EditResep extends EditRecord
         return $record;
     }
 
-    #[Override]
     protected function getRedirectUrl(): ?string
     {
         return $this->getResource()::getUrl('index');
@@ -69,7 +67,7 @@ class EditResep extends EditRecord
     {
         return [
             ViewAction::make(),
-            DeleteAction::make(),
+            // DeleteAction::make(),
         ];
     }
 }
