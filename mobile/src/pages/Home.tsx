@@ -89,7 +89,7 @@ function Home() {
     <IonPage>
       <IonContent>
         <div className="min-h-screen w-full bg-putih-dikit text-black">
-          <Header title="Kafe Senja" color="primary" />
+          <Header title="Kedai Kopi Senja" color="primary" />
 
           <Kategori
             aktif={kategoriAktif}

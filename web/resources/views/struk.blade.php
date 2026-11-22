@@ -11,7 +11,7 @@
     <div class="max-w-md mx-auto bg-white border-2 border-black mt-10">
 
         <div class="bg-neutral-800 px-5 py-3">
-            <h3 class="text-sm font-bold text-yellow-400">Struk Resmi Kasir • Cafe Senja</h3>
+            <h3 class="text-sm font-bold text-yellow-400">Struk • Kedai Kopi Senja</h3>
         </div>
 
         <div class="p-5">

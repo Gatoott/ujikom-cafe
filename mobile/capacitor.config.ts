@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.ionic.starter',
-  appName: 'Cafe Senja',
+  appName: 'Kedai Kopi Senja',
   webDir: 'dist',
 
   server: {

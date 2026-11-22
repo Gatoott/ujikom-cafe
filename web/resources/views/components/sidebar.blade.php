@@ -1,6 +1,6 @@
 <aside class="w-64 bg-neutral-800 text-white p-4 flex flex-col h-screen">
     <div class="mb-8 px-2">
-        <h1 class="text-2xl font-bold text-yellow-400">Kafe Senja</h1>
+        <h1 class="text-2xl font-bold text-yellow-400">Kedai Kopi Senja</h1>
         <p class="text-sm">Kasir</p>
     </div>
 

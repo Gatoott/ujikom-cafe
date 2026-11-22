@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('manager')
             ->path('manager')
-            ->brandName('Cafe Senja')
+            ->brandName('Kedai Kopi Senja')
             ->login(Login::class)
             ->profile(EditProfile::class)
             ->databaseNotifications()

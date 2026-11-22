@@ -10,7 +10,7 @@
 <body class="bg-putih-dikit flex justify-center ">
         <div class="bg-white w-1/4 rounded-lg mt-32">
             <div class="bg-second py-5 text-white text-center rounded-t">
-                <h1 class="text-2xl text-primary font-bold">Kafe Senja</h1>
+                <h1 class="text-2xl text-primary font-bold">Kedai Kopi Senja</h1>
                 <p>Masuk Sebagai Kasir</p>
             </div>
             
