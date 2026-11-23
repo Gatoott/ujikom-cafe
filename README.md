@@ -77,17 +77,11 @@ npm run build
 
 Impor dilakukan melalui fitur Import pada halaman pengelolaan data di web. Proses ini menggunakan Laravel Queue
 
-1. Pastikan `QUEUE_CONNECTION=database` sudah diatur pada `.env`
+1. Pastikan `QUEUE_CONNECTION=sync` sudah diatur pada `.env`
 2. Jalankan server pada terminal pertama:
 
 ```bash
 php artisan serve --host=0.0.0.0
-```
-
-3. Jalankan queue worker pada terminal kedua:
-
-```bash
-php artisan queue:work
 ```
 
 4. Login sebagai Manajer, kemudian unggah CSV melalui halaman yang sesuai
@@ -99,8 +93,6 @@ php artisan queue:work
 | `resep.csv` | Kelola Resep      |
 
 File CSV tersedia di `web/database/data/Data_Awal/`
-
-Biarkan server dan queue worker tetap berjalan selama proses impor
 
 ### C. Seeder Data Demo
 
