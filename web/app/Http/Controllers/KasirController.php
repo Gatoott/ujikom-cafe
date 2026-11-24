@@ -21,7 +21,7 @@ class KasirController
             abort(403);
         }
 
-        $menus = Menu::with('kategori')->where('is_aktif', true)->get();
+        $menus = Menu::with('kategori')->where('is_aktif', true)->has('reseps')->get();
 
         return view('kasir.kasir', compact('menus'));
     }
