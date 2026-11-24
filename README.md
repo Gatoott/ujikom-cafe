@@ -48,17 +48,6 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Konfigurasi .env:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=kedai-kopi-senja
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
 Tambahkan konfigurasi Supplier:
 
 ```env
